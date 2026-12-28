@@ -473,7 +473,7 @@ open-sse/
 `antigravity`、 `azure-openai`、 `blackbox-web`、 `cliproxyapi`、 `chatgpt-web-codex`、 `cloudflare-ai`、 `codex`、 `commandCode`、 `cursor`、 `default`、 `devin-cli`、 `muse-spark-web`、 `nlpcloud`、 `opencode`、 `perplexity-web`、 `petals`、 `pollinations`、 `qoder`、 `vertex`、 `devin-desktop`，加上`claudeIdentity.ts` （共享身份助手）和`index.ts` （注册表）。
 
 > 注意：此处未列出的提供者由`default.ts`使用通用的
-> OpenAI 兼容的执行器。完整的提供者目录（541 个提供者）位于
+> OpenAI 兼容的执行器。完整的提供者目录（548 个提供者）位于
 > `src/shared/constants/providers.ts`.
 
 ### 4.3 `open-sse/translator/`

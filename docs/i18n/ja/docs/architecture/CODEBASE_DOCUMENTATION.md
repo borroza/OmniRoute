@@ -495,7 +495,7 @@ open-sse/
 `antigravity`、 `azure-openai`、 `blackbox-web`、 `cliproxyapi`、 `chatgpt-web-codex`、 `cloudflare-ai`、 `codex`、 `commandCode`、 `cursor`、 `default`、 `devin-cli`、 `muse-spark-web`、 `nlpcloud`、 `opencode`、 `perplexity-web`、 `petals`、 `pollinations`、 `qoder`、 `vertex`、 `devin-desktop`、さらに`claudeIdentity.ts` (共有 ID ヘルパー) と`index.ts` (レジストリ)。
 
 > 注: ここにリストされていないプロバイダーは、汎用の`default.ts`を使用して提供されます。
-> OpenAI互換のエグゼキュータ。完全なプロバイダー カタログ (541 プロバイダー) は次の場所にあります。
+> OpenAI互換のエグゼキュータ。完全なプロバイダー カタログ (548 プロバイダー) は次の場所にあります。
 > `src/shared/constants/providers.ts`.
 
 ### 4.3 `open-sse/translator/`

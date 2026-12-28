@@ -269,7 +269,7 @@ src/
 | `db/migrationRunner/` | רץ הגירה                                                                                                           |
 | `db/adapters/`        | מתאמי מנהל התקן SQLite (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                           |
 | `db/repositories/`    | יישומי מאגר SQLite (שילובים, הגדרות קבועות מראש של מגרש משחקים, תצורת ניתוב)                                       |
-| `db/<domain>.ts`      | כ-213 מודולי דומיינים (ספקים, שילובים, apiKeys, הגדרות, שימוש, ...) — תמיד מייבאים אותם ישירות                     |
+| `db/<domain>.ts`      | כ-216 מודולי דומיינים (ספקים, שילובים, apiKeys, הגדרות, שימוש, ...) — תמיד מייבאים אותם ישירות                     |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

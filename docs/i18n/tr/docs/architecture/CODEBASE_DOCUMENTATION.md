@@ -496,7 +496,7 @@ open-sse/
 `antigravity`, `azure-openai`, `blackbox-web`, `cliproxyapi`, `chatgpt-web-codex`, `cloudflare-ai`, `codex`, `commandCode`, `cursor`, `default`, `devin-cli`, `muse-spark-web`, `nlpcloud`, `opencode`, `perplexity-web`, `petals`, `pollinations`, `qoder`, `vertex`, `devin-desktop`, plus `claudeIdentity.ts` (paylaşılan kimlik yardımcısı) ve `index.ts` (kayıt defteri).
 
 > Not: Burada listelenmeyen sağlayıcılar `default.ts` tarafından jenerik kullanılarak sunulur
-> OpenAI uyumlu yürütücü. Sağlayıcı kataloğunun tamamı (541 sağlayıcı) şu adreste bulunmaktadır:
+> OpenAI uyumlu yürütücü. Sağlayıcı kataloğunun tamamı (548 sağlayıcı) şu adreste bulunmaktadır:
 > `src/shared/constants/providers.ts`.
 
 ### 4.3 `open-sse/translator/`

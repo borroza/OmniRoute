@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "3.8.57",
-  "providers": 541,
-  "providerReferenceTotal": 541,
+  "providers": 548,
+  "providerReferenceTotal": 548,
   "migrations": 281,
+  "dbModules": 216,
   "locales": 67,
   "routingStrategies": 22,
   "scoringFactors": 16,
@@ -13,7 +14,7 @@
     "functions": 72.02,
     "branches": 65.08
   },
-  "executors": 196,
+  "executors": 197,
   "oauthProviders": 36,
   "a2aSkills": 6,
   "cloudAgents": 4,
@@ -29,7 +30,7 @@
     "cliAgent": 11,
     "mcpTools": 129,
     "mcpScopes": 34,
-    "providers": 541,
+    "providers": 548,
     "freeForever": 59,
     "modePacks": [
       "ship-fast",
@@ -308,11 +309,11 @@
     "freeModels": 311,
     "freeAccessRows": 369,
     "freePublishedPools": 34,
-    "hasFreeProviders": 185,
+    "hasFreeProviders": 191,
     "freeSearchProviders": {
-      "providers": 10,
+      "providers": 16,
       "unit": "requests",
-      "quota": 103500
+      "quota": 104700
     },
     "freeAudioProviders": {
       "providers": 8,

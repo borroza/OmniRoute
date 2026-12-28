@@ -269,7 +269,7 @@ API လမ်းကြောင်းများသည် `Route → CORS → Z
 | `db/migrationRunner/` | ရွှေ့ပြောင်းအပြေးသမား                                                                                          |
 | `db/adapters/`        | SQLite driver adapters (better-sqlite3၊ node:sqlite၊ bun:sqlite၊ sql.js)                                   |
 | `db/repositories/`    | SQLite repository အကောင်အထည်ဖော်မှုများ (combos၊ playground presets၊ routing config)                            |
-| `db/<domain>.ts`      | ဒိုမိန်း module 213 ခုခန့် (ပံ့ပိုးပေးသူ၊ combos၊ apiKeys၊ ဆက်တင်များ၊ အသုံးပြုမှု၊ …) — ၎င်းတို့ကို တိုက်ရိုက်တင်သွင်းသည်                    |
+| `db/<domain>.ts`      | ဒိုမိန်း module 216 ခုခန့် (ပံ့ပိုးပေးသူ၊ combos၊ apiKeys၊ ဆက်တင်များ၊ အသုံးပြုမှု၊ …) — ၎င်းတို့ကို တိုက်ရိုက်တင်သွင်းသည်                    |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

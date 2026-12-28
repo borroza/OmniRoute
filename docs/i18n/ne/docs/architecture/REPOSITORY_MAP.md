@@ -269,7 +269,7 @@ API मार्गहरू `Route → CORS → Zod validation → optional aut
 | `db/migrationRunner/` | माइग्रेसन धावक                                                                                               |
 | `db/adapters/`        | SQLite ड्राइभर एडेप्टरहरू (better-sqlite3, नोड: sqlite, bun: sqlite, sql.js)                                   |
 | `db/repositories/`    | SQLite रिपोजिटरी कार्यान्वयनहरू (कम्बोज, खेल मैदान प्रिसेटहरू, राउटिंग कन्फिगरेसन)                                     |
-| `db/<domain>.ts`      | लगभग 213 डोमेन मोड्युलहरू (प्रदायकहरू, कम्बोहरू, apiKeys, सेटिङहरू, उपयोग, ...) — सधैं यी सीधा आयात गर्दछ।              |
+| `db/<domain>.ts`      | लगभग 216 डोमेन मोड्युलहरू (प्रदायकहरू, कम्बोहरू, apiKeys, सेटिङहरू, उपयोग, ...) — सधैं यी सीधा आयात गर्दछ।              |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

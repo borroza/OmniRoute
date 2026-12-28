@@ -269,7 +269,7 @@ API রুট `Route → CORS → Zod validation → optional auth → policy �
 | `db/migrationRunner/` | মাইগ্রেশন রানার                                                                                       |
 | `db/adapters/`        | SQLite ড্রাইভার অ্যাডাপ্টার (better-sqlite3, নোড: sqlite, বান: sqlite, sql.js)                          |
 | `db/repositories/`    | SQLite সংগ্রহস্থল বাস্তবায়ন (কম্বোস, খেলার মাঠের প্রিসেট, রাউটিং কনফিগ)                                   |
-| `db/<domain>.ts`      | প্রায় 213টি ডোমেন মডিউল (প্রোভাইডার, কম্বোস, apiKeys, সেটিংস, ব্যবহার, …) — সর্বদা এগুলি সরাসরি আমদানি করে |
+| `db/<domain>.ts`      | প্রায় 216টি ডোমেন মডিউল (প্রোভাইডার, কম্বোস, apiKeys, সেটিংস, ব্যবহার, …) — সর্বদা এগুলি সরাসরি আমদানি করে |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

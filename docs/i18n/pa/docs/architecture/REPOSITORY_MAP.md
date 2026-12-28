@@ -269,7 +269,7 @@ API ਰੂਟ `Route → CORS → Zod validation → optional auth → policy �
 | `db/migrationRunner/` | ਮਾਈਗ੍ਰੇਸ਼ਨ ਦੌੜਾਕ                                                                                  |
 | `db/adapters/`        | SQLite ਡਰਾਈਵਰ ਅਡਾਪਟਰ (better-sqlite3, ਨੋਡ: sqlite, bun: sqlite, sql.js)                        |
 | `db/repositories/`    | SQLite ਰਿਪੋਜ਼ਟਰੀ ਲਾਗੂਕਰਨ (ਕੰਬੋਜ਼, ਖੇਡ ਦੇ ਮੈਦਾਨ ਪ੍ਰੀਸੈੱਟ, ਰੂਟਿੰਗ ਸੰਰਚਨਾ)                                      |
-| `db/<domain>.ts`      | ਲਗਭਗ 213 ਡੋਮੇਨ ਮੋਡੀਊਲ (ਪ੍ਰਦਾਤਾ, ਕੰਬੋਜ਼, apiKeys, ਸੈਟਿੰਗਾਂ, ਵਰਤੋਂ, …) — ਹਮੇਸ਼ਾ ਇਹਨਾਂ ਨੂੰ ਸਿੱਧਾ ਆਯਾਤ ਕਰਦਾ ਹੈ       |
+| `db/<domain>.ts`      | ਲਗਭਗ 216 ਡੋਮੇਨ ਮੋਡੀਊਲ (ਪ੍ਰਦਾਤਾ, ਕੰਬੋਜ਼, apiKeys, ਸੈਟਿੰਗਾਂ, ਵਰਤੋਂ, …) — ਹਮੇਸ਼ਾ ਇਹਨਾਂ ਨੂੰ ਸਿੱਧਾ ਆਯਾਤ ਕਰਦਾ ਹੈ       |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

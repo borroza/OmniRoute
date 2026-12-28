@@ -269,7 +269,7 @@ API මාර්ග `Route → CORS → Zod validation → optional auth → pol
 | `db/migrationRunner/` | සංක්‍රමණ ධාවකයා                                                                                         |
 | `db/adapters/`        | SQLite ධාවක ඇඩප්ටර (better-sqlite3, node:sqlite, bun:sqlite, sql.js)                                    |
 | `db/repositories/`    | SQLite නිධිය ක්‍රියාත්මක කිරීම් (combos, playground presets, routing config)                                   |
-| `db/<domain>.ts`      | වසම් මොඩියුල 213ක් පමණ (සැපයුම්කරුවන්, සංයෝජන, apiKeys, සැකසුම්, භාවිතය, ...) — සෑම විටම මේවා සෘජුවම ආයාත කරයි       |
+| `db/<domain>.ts`      | වසම් මොඩියුල 216ක් පමණ (සැපයුම්කරුවන්, සංයෝජන, apiKeys, සැකසුම්, භාවිතය, ...) — සෑම විටම මේවා සෘජුවම ආයාත කරයි       |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 

@@ -269,7 +269,7 @@ API راستے `Route → CORS → Zod validation → optional auth → policy �
 | `db/migrationRunner/` | نقل مکانی کرنے والا                                                                                                     |
 | `db/adapters/`        | SQLite ڈرائیور اڈاپٹر (better-sqlite3, node: sqlite , bun: sqlite , sql.js)                                             |
 | `db/repositories/`    | SQLite ریپوزٹری کے نفاذ (combos، کھیل کے میدان کے پیش سیٹ، روٹنگ کی تشکیل)                                              |
-| `db/<domain>.ts`      | تقریباً 213 ڈومین ماڈیولز (فراہم کرنے والے، کومبوز، apiKeys، ترتیبات، استعمال، …) — ہمیشہ ان کو براہ راست درآمد کرتا ہے۔ |
+| `db/<domain>.ts`      | تقریباً 216 ڈومین ماڈیولز (فراہم کرنے والے، کومبوز، apiKeys، ترتیبات، استعمال، …) — ہمیشہ ان کو براہ راست درآمد کرتا ہے۔ |
 
 ### `src/domain/`, `src/server/`, `src/shared/`
 
