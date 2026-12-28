@@ -162,7 +162,7 @@ Perubahan pecah: tambah pengaki `BREAKING CHANGE:` atau `!` selepas skop (cth `f
 
 ### Dokumentasi
 
-- [ ] `npm run check:docs-sync` pas (dijalankan secara automatik oleh pra-komit)
+- [ ] pas `npm run check:docs-sync` (dijalankan secara automatik oleh prakomit)
 - [ ] `npm run check:docs-all` berlalu. `check:deprecated-versions` penasihatnya membenderakan versi secara jelas dikaitkan dengan OmniRoute (3.6.x dan lebih awal) dan mengabaikan tarikh.
 - [ ] `npm run check:env-doc-sync` keluar 0 kod — ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env kontrak masih utuh
 - [ ] `npm run check:doc-links` keluar 0 — tiada rujukan penurunan harga dalaman yang rosak selepas penstrukturan semula
@@ -252,6 +252,7 @@ Lakukan NOT jalankan `npm run build` diikuti dengan `npm run build:cli` yang ber
   - Membuka Keluaran GitHub dengan badan changelog
   - Memasang pemasang Electron (jika dibina)
 - [ ] Atau secara manual:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

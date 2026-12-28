@@ -93,7 +93,11 @@ Kui mudeli eraldusvõime teatab tundmatust mudelist, tagastab OmniRoute HTTP `40
 
 > **Kui `X-OmniRoute-Decision` puudub:** voogedastustaotlus, millele 1 sekundi pärast vastust ei tule (mõne aeglasema teenusepakkuja puhul 15 s ja `/v1/messages` koodi puhul Claude kood), saab oma `200` ja keepalive kaadrid enne ülesvoolu vastuseid, nii et marsruuti kirjeldavaid päiseid ei saa enam saata. Sama kehtib ka mittevoogesituse päringu kohta, mis ootab kauem kui `OMNIROUTE_NONSTREAM_KEEPALIVE_MS`, mis on vaikimisi välja lülitatud. `X-OmniRoute-Version` saadetakse mõlemal juhul.
 
+<!-- -->
+
 > **Jõupingutuste ümberkujundamine:** kui OmniRoute alandab Claude sihtmärgi `reasoning_effort` (ilma selleta mudelil `max` või `xhigh` väärtuseks `high`, `minimal` -ks `none`, mis tähendab, et ei mõtle), kannab vastus `X-OmniRoute-Effort-Applied: requested=<effort>; effective=<effort>`. Päis puudub, kui jõupingutusi hoitakse küsitud viisil.
+
+<!-- -->
 
 > Nginxi märkus: kui tuginete alakriipsu päistele (nt `x_session_id`), lubage `underscores_in_headers on;`.
 
@@ -103,7 +107,7 @@ Suure ressursisurve korral eemaldab lüüs taustataotlused ja interaktiivsed pä
 
 Autentitud voogesituse `POST /v1/messages` päringu jaoks, mis suunatakse otse Gemini veebi, saatke selgesõnaline `Idempotency-Key` ja stabiilne `x-claude-code-session-id`. Tavaline Claude Code seanss ID `metadata.user_id` s töötab ka. Korrake uuesti proovimiseks mõlemat identifikaatorit, sama päringu keha ja pakkimisjuhiseid. Saada uus võti tahtlikuks uueks pöördeks.
 
-OmniRoute puhverdab lõpetatud vastuse enne Anthropic sündmuste kaadrite vabastamist. Uuesti proovimine konfigureeritud idempotentsusaknas võib uuesti esitada samu kaadreid, tööriista IDs ja peatada põhjust koos `X-OmniRoute-Idempotent: true` ilma teise mudeli põlvkonnata. Mälusisene kviitung hõlmab autentitud API võtit, seanssi, mudelit ja päringut, vaikimisi kestab viis sekundit (kuni üks minut) ja ühe vastuse kohta on 1 MiB limiit. Iga protsess salvestab vahemällu kuni 64 hiljutist vastust. 8 MiB kogueelarve katab ka aktiivsed broneeringud ja kviitungid, mida olemasolevad kelnerid hoiavad pärast akna aegumist. Tühistatud või mittetäielikku vastust saab uuesti proovida. Kui kviitungi eelarve on täis, siis pööre jookseb ja voogedastab endiselt normaalselt, kuid OmniRoute ei salvesta selle kohta kviitungit, nii et korduskatse genereerib uue vastuse. Suurusepiirangut ületav vastus sulgub enne tööriista väljundi saatmist veaga. Transport saab saata oma elushoidmise pingid.
+OmniRoute puhverdab lõpetatud vastuse enne Anthropic sündmuste kaadrite vabastamist. Korduskatse konfigureeritud idempotentsusaknas võib uuesti esitada samu kaadreid, tööriista IDs ja peatada põhjust koos `X-OmniRoute-Idempotent: true` ilma teise mudeli põlvkonnata. Mälusisene kviitung hõlmab autentitud API võtit, seanssi, mudelit ja päringut, vaikimisi kestab viis sekundit (kuni üks minut) ja ühe vastuse kohta on 1 MiB limiit. Iga protsess salvestab vahemällu kuni 64 hiljutist vastust. 8 MiB kogueelarve katab ka aktiivsed broneeringud ja kviitungid, mida olemasolevad kelnerid hoiavad pärast akna aegumist. Tühistatud või mittetäielikku vastust saab uuesti proovida. Kui kviitungi eelarve on täis, siis pööre jookseb ja voogedastab endiselt normaalselt, kuid OmniRoute ei salvesta selle kohta kviitungit, nii et korduskatse genereerib uue vastuse. Suurusepiirangut ületav vastus sulgub enne tööriista väljundi saatmist veaga. Transport saab saata oma elushoidmise pingid.
 
 See kordus kehtib sobilike otseste Gemini veebivoogude kohta. Logimata, ilma vahemäluta, salvestamata, edenemise jälgimise ja tundliku vastuse maskeerimise taotlused mööduvad sellest kordusest. Helistav klient otsustab ikkagi, millist tööriistakutset täita.
 
@@ -141,9 +145,13 @@ Allikas: `src/sse/handlers/chat.ts` (päise lugemine), `src/sse/services/auth.ts
 
 > **Tühistatud taotluse väljad:** kui ülesvoolu 400/422 lükkab päringuväljad tagasi ja OmniRoute proovib uuesti ilma nendeta, kannab vastus välja `X-OmniRoute-Dropped-Fields` koos väljalangenud väljanimedega, eraldatuna ja sorteerituna (näiteks `seed, service_tier`; sõnumipõhised väljad loevad `messages.*.<name>`). See loetleb ainult nimesid, ei väärtusta kunagi ja puudub, kui midagi ei langenud. Seda kannavad nii voogesituse kui ka mittevoogesituse vastused.
 
+<!-- -->
+
 > **Kulude telemeetria päised:** mittevoogesituse õnnestumise vastused sisaldavad ka `X-OmniRoute-*` kulu-telemeetria komplekti — `X-OmniRoute-Response-Cost` (USD, fikseeritud 10 kümnendkohta; `0.0000000000` free/unpriced jaoks ), `X-OmniRoute-Tokens-In` / `X-OmniRoute-Tokens-Out`, `X-OmniRoute-Model`, `X-OmniRoute-Provider`, `X-OmniRoute-Latency-Ms`, `X-OmniRoute-Cache-Hit` ja `X-OmniRoute-Fallback-Attempts` ), pluss > `X-OmniRoute-Request-Id` `X-OmniRoute-Version` Neid edastavad vestluse lõpetamised, `/v1/responses`, `/v1/messages`,** ja meedia lõpp-punktid** — `/v1/embeddings`, `/v1/images/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/rerank`, `/v1/videos/generations`, `/v1/music/generations` ja `/v1/moderations` (maksab alati `0`). Meediumikulu arvutatakse modaalsuse (pildi, sekundi, tähemärgi, otsinguühiku kohta), kui hinnakujundus on saadaval, muul juhul `0` (tõrkeopen).
 
-> **Vahemälu tabamuse maksumuse semantika:** semantilises vahemälus HIT (`X-OmniRoute-Cache-Hit: true`) ülesvoolu üleskutset ei tehta, seega on `X-OmniRoute-Response-Cost` `0.0000000000` (** astmeline** tabamuse kättetoimetamise kulu). original/would-have-been maksumus on esitatud eraldi `X-OmniRoute-Cost-Saved`. Arveldavad tarbijad peaksid summa `X-OmniRoute-Response-Cost` (hitid ei maksa midagi); vahemälu analüütika suudab koondada `X-OmniRoute-Cost-Saved`.
+<!-- -->
+
+> **Vahemälu tabamuse maksumuse semantika:** semantilises vahemälus HIT (`X-OmniRoute-Cache-Hit: true`) ülesvoolu üleskutset ei tehta, seega `X-OmniRoute-Response-Cost` on `0.0000000000` (** astmeline** tabamuse kättetoimetamise kulu). original/would-have-been maksumus on esitatud eraldi `X-OmniRoute-Cost-Saved`. Arveldavad tarbijad peaksid summa `X-OmniRoute-Response-Cost` (hitid ei maksa midagi); vahemälu analüütika suudab koondada `X-OmniRoute-Cost-Saved`.
 
 ## Hallatava seansi eksklusiivsed liisingud
 
@@ -743,7 +751,9 @@ POST /v1/music/generations  { "model": "kie/suno-v4.0",   "prompt": "..." }
 
 > **Pakkuja sõlmede järjestamine ümber:** `POST /v1/rerank` suunab ka OpenAI-ga ühilduvatesse pakkujasõlmedesse (oMLX, vLLM, Infinity, TEI taga lüüsi jne), mis on adresseeritud kui `<node-prefix>/<model>`. Tagasisilmussõlmed (`localhost`, `127.0.0.1`, `172.16.0.0/12`) on alati sobivad, samuti on sobivad hostinimed, mille operaator loetleb `OMNIROUTE_LOCAL_PROVIDER_NODE_HOSTS` (nt Docker/Compose teenuse nimi, näiteks `http://reranker:8080/v1`; neid kutsutakse otse, mitte kunagi `HTTP(S)_PROXY` või ühenduse kinnitatud puhverserveri kaudu). Mis tahes muu hosti — LAN kasti või Tailscale peer — sõlmed on sobilikud ainult siis, kui operaator lubab `RERANK_REMOTE_PROVIDER_NODES` funktsiooni lipu** ja** sõlme baas URL edastab pakkuja väljamineva URL poliitika (`OMNIROUTE_ALLOW_LOCAL_PROVIDER_URLS` / `OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS`). Mälumootori ümberpaigutamise samm kutsub seda marsruuti tagasi silmuse kaudu, nii et sama reegel reguleerib `rerankProviderModel` mäluseadetes.
 >
-> **Kohaliku serveri kujud:** sõlme kutsutakse `<base>/v1/rerank` ja 404 puhul `<base>/rerank` (lõpmatus, TEI). Ülesvoolu keha kannab nii Cohere/OpenAI õigekirja (`documents`, `return_documents`) kui ka TEI õigekirja (`texts`, `return_text`) ja ülesvoolu vastus normaliseeritakse Cohere ümbriku järgi: TEI paljas `[{index, score, text}]` `{results: [{index, relevance_score, document?}]}` `{results: [{index, score}]}` alates õhukesest kliendi lüüsist ja tagasi Vozqn-stiilist `{data: [...]}`, sorteeritud skoori järgi ja piiriks on `top_n`.
+> **Kohaliku serveri kujud:** sõlme kutsutakse `<base>/v1/rerank` ja 404 puhul `<base>/rerank` (lõpmatus, TEI). Baast URL, mille tee juba lõpeb `/rerank` või `/reranks` nimetatakse — lisades sinna `/v1/rerank` tekitaks kahekordse tee (`…/v1/reranks/v1/rerank`), mis on 404s. Ülesvoolu keha kannab nii Cohere/OpenAI õigekirja (`documents`, `return_documents`) kui ka TEI õigekirja (`texts`, `return_text`) ja ülesvoolu vastus normaliseeritakse Cohere ümbriku järgi: TEI paljas `[{index, score, text}]`, `{results: [{index, score}]}` alates õhukesest kliendi lüüsist ja tagasi Vozqt-stiilist `{data: [...]}` `{results: [{index, relevance_score, document?}]}` sorteeritud skoori järgi ja piiriks `top_n`.
+
+<!-- -->
 
 > **Pakkuja-sõlme avastamine:** OpenAI-ga ühilduva pakkuja sõlme mudelid kuvatakse `GET /v1/models` sõlme eesliite all. Read, mis ei kanna lõpp-punkti metaandmeid (tüüpiline kohalike `/v1/models` -loendite jaoks), pärivad sõlme `apiType`, nii et `embeddings` -sõlme mudelid on `type: "embedding"` ja `rerank` -sõlme mudelid `type: "rerank"` selle asemel, et vestlust vaikimisi kasutada; sünkroonitud või käsitsi lisatud rea selgesõnaline `supportedEndpoints` on endiselt ülimuslik.
 
@@ -1600,7 +1610,7 @@ Kanalimudelit (`latest` = v3 kuni 4.0 GA, `next` = rc, `nightly` = `develop` jä
 
 ---
 
-## Audio transkriptsioon
+## Heli transkriptsioon
 
 ```bash
 POST /v1/audio/transcriptions
@@ -1608,36 +1618,21 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 ```
 
-Transkribeerige helifaile mis tahes konfigureeritud STT-pakkuja abil. Esimene teeraja
-segment valib algse pakkuja (`openai/…`, `deepgram/…`). Lüüsid, mis
-ekspordivad teise tarnija mudelit, kasutavad kvalifitseeritud tunnust
-(`openrouter/deepgram/nova-3`).
+Transkribeerige helifaile mis tahes konfigureeritud STT pakkuja abil. Esimene teelõik valib kohaliku teenusepakkuja (`openai/…`, `deepgram/…`). Lüüsid, mis reekspordivad teise hankija mudelit, kasutavad kvalifitseeritud ID-d (`openrouter/deepgram/nova-3`).
 
-Valige vahekaardil **Kõnest tekstiks** **Codex Transcribe (OAuth)** või saatke
-`model=cx/transcribe` (toimib ka `codex/transcribe`). OmniRoute kasutab olemasolevat
-Codex OAuth-ühendust ja saadab salvestise ChatGPT sisemisele transkriptsiooni
-lõpp-punktile.
+Valige**Codex Transkribeeri (OAuth)** aastal** Kõne tekstiks** vahekaarti või saatke `model=cx/transcribe` (töötab ka `codex/transcribe` ). OmniRoute kasutab uuesti olemasolevat Codex OAuth ühendust ja saadab salvestise ChatGPT sisemisse transkriptsiooni lõpp-punkti.
 
-> **Mitteametlik lõpp-punkt.** See ei ole dokumenteeritud OpenAI API. Heli saadetakse
-> OpenAI-le Codex OAuth-konto kaudu (ühenduses konfigureeritud puhverserveri kaudu) ning
-> lõpp-punkt võib ette teatamata muutuda või lakata töötamast. See on mudeli põhjal
-> lubatav: `cx/transcribe` ei valita kunagi automaatselt. Kasutage seda ainult heli puhul,
-> mille saatmiseks OpenAI-le on teil õigus.
+> **Mitteametlik lõpp-punkt.** See ei ole dokumenteeritud OpenAI API. Heli saadetakse OpenAI -sse Codex OAuth konto kaudu (ühenduse konfigureeritud puhverserveri kaudu) ja lõpp-punkt võib muutuda või töö lõpetada ilma ette teatamata. See on lubatud ainult mudeli järgi: `cx/transcribe` ei valita kunagi automaatselt. Kasutage seda ainult heli jaoks, mille saate OpenAI-le saata.
 
-See mudel aktsepteerib kuni 25 MiB ja 120 sekundi pikkust multipart-välja `file`. Valikuline
-`response_format` on `json` (vaikimisi, väljaga `text`) või `text`. Keelt,
-viipasid, ajatempleid ja subtiitrivorminguid ei toetata. FFmpeg teisendab heli
-kohapeal monoks 16 kHz PCM16 WAV-failiks. FFmpeg peab olema `PATH`-is: vaikimisi Dockeri
-tõmmis seda ei sisalda, seega looge tõmmis argumendiga `--build-arg OMNIROUTE_INSTALL_FFMPEG=1`.
-Ilma FFmpegita nurjub päring olekuga 503.
+See mudel aktsepteerib mitmeosalist `file` kiirust kuni 25 MiB ja 120 sekundit. Valikuline `response_format` on `json` (vaikimisi, `text` väljaga) või `text`. Keelt, viipasid, ajatempleid ja subtiitrite vorminguid ei toetata. FFmpeg teisendab heli lokaalselt monoks 16 kHz PCM16 WAV. FFmpeg peab olema peal `PATH`: Docker vaikekujutis seda ei sisalda, seega ehita `--build-arg OMNIROUTE_INSTALL_FFMPEG=1` abil. Ilma FFmpeg taotlus ebaõnnestub 503-ga.
 
-**Päring:**
+**Taotlus:**
 
 ```bash
 curl -X POST http://localhost:20128/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@recording.mp3" \
-  -F "model=openai/whisper-1"
+  -F "model=openai/gpt-transcribe"
 ```
 
 **Vastus:**
@@ -1645,27 +1640,17 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 ```json
 {
   "text": "Hello, this is the transcribed audio content.",
-  "task": "transcribe",
-  "language": "en",
-  "duration": 12.5
+  "languages": [{ "code": "en" }]
 }
 ```
 
-**Mudelite id-de näited:** `openai/whisper-1` (nõuab OpenAI võtit),
-`openrouter/deepgram/nova-3` (nõuab OpenRouteri võtit),
-`deepgram/nova-3` (nõuab algupärast DeepGrami võtit). Lihtne
-`deepgram/nova-3` päring **ei** kasuta OpenRouterit.
+**Mudeli ID-de näidised:** `openai/gpt-transcribe`, `deepgram/nova-3`, `openrouter/deepgram/nova-3`. Eesliide valib pakkuja. Kui sellel pakkujal võtit pole, saadetakse taotlus esimesele ühendatud pakkujale, kes loetleb sama mudeli ja mida teie API võti ei blokeeri, seega läbib `deepgram/nova-3` OpenRouter kui võti on ainult OpenRouter. Kohandatud teenusepakkuja heli jääb selle teenusepakkuja juurde.
 
 **Toetatud vormingud:** `mp3`, `wav`, `m4a`, `flac`, `ogg`, `webm`.
 
-**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** failirežiimis transkriptsioon Gemini Live'i
-WebSocketi kaudu (nõuab Gemini API võtit). Üleslaaditud fail teisendatakse `ffmpeg` abil
-16 kHz mono PCM-iks (see peab olema `PATH`-is, välja arvatud juhul, kui fail on juba
-16 kHz mono PCM WAV), voogedastatakse seanssi ja lõplik tekst tagastatakse kujul `{ "text": "..." }`.
-Valikulised vormiväljad `language` ja `prompt` edastatakse edasi. Piirangud: üle 25 MiB suurused
-üleslaadimised või üle 10 minuti pikkune dekodeeritud heli saavad vastuseks `413`; üle 60 sekundi
-kestev teisendus katkestatakse ja vastuseks saadetakse `504`. API-võti saadetakse ainult päises
-`x-goog-api-key`, mitte kunagi WebSocketi URL-is.
+**OpenAI (`openai/gpt-transcribe`, `openai/whisper-1`):** kasutage koos `gpt-transcribe`-ga `json` vormingut. See võtab korduvad `languages[]` ja `keywords[]` vormiväljad; üksik `language` edastatakse kui `languages[]`. Ajatemplite `verbose_json`, `srt` või `vtt` jaoks kasutage `whisper-1`, mille OpenAI lülitub välja 2027-02-26 koos `/v1/audio/translations`.
+
+**Gemini Live (`gemini/gemini-3.5-transcribe-live`):** failirežiimis transkriptsioon Gemini Live WebSocket kaudu (vaja on Gemini API võti). Üleslaadimine teisendatakse 16 kHz mono PCM koos `ffmpeg` (peab olema sisse lülitatud `PATH`, välja arvatud juhul, kui fail on juba 16 kHz mono PCM WAV), voogesitatakse seansi ja lõpetatud tekst tagastatakse kujul `{ "text": "..." }`. Valikulised `language` ja `prompt` vormiväljad edastatakse. Piirangud: üleslaadimine üle 25 MiB või dekodeeritud heli, mis on pikem kui 10 minutit, vastus `413`; konversioon, mis kestab kauem kui 60 sekundit, sureb ja vastab `504`. Klahv API saadetakse ainult `x-goog-api-key` päises, mitte kunagi WebSocket URL.
 
 ---
 
@@ -1766,6 +1751,8 @@ Content-Type: application/json
 ```
 
 > **Skeemi märkmed** (`setBudgetSchema`): `apiKeyId` on nõutav; vähemalt üks `dailyLimitUsd`, `weeklyLimitUsd` või `monthlyLimitUsd` peab olema suurem kui null. Valikulised väljad: `warningThreshold` (0–1), `resetInterval` (`daily` | `weekly` | `monthly`), `resetTime` (`HH:MM`). Pärand `{keyId, limit, period}` kujund tagastab `400 Bad Request`.
+
+<!-- -->
 
 > Iga nullist suurem limiit jõustatakse oma perioodi jooksul (päev, esmaspäevast algav nädal, kalendrikuu; UTC, nihutatud `resetTime` võrra). `resetInterval` valib perioodi, mille kohta kokkuvõte ja hoiatusaruanne esitatakse. Peal kehtib endiselt üks vanem reegel: kui `resetInterval` on `weekly` või `monthly` ja selle perioodi limiit on null, kontrollitakse `dailyLimitUsd` ka kogu perioodi kuludega. Tagasilükatud taotluse `Retry-After` on piirangu lähtestamine, mis keeldub sellest; kui mitu seda teevad, siis viimane.
 
@@ -2288,38 +2275,40 @@ Halda semantilist vahemälu ja arutluse vahemälu.
 
 ## Mälusüsteem
 
-Halda püsivat mälu (FTS5 + vektormanused).
+Püsimälu haldamine (FTS5 + vektormanused).
 
-| Meetod | Tee                | Kirjeldus                                                                |
-| ------ | ------------------ | ------------------------------------------------------------------------ |
-| GET    | `/api/memory`      | Mälukirjete loend (filtreerimine ulatuse, tüübi ja otsingupäringu järgi) |
-| POST   | `/api/memory`      | Uue mälukirje loomine — sisu: `{scope, type, content, metadata?}`        |
-| GET    | `/api/memory/[id]` | Konkreetse mälukirje hankimine                                           |
-| PUT    | `/api/memory/[id]` | Mälukirje värskendamine                                                  |
-| DELETE | `/api/memory/[id]` | Mälukirje kustutamine                                                    |
-| GET    | `/api/memory?q=`   | Mälu otsimine (FTS5 + vektor) — statistika sisaldub samas vastuses       |
+| meetod | Tee                | Kirjeldus                                                          |
+| ------ | ------------------ | ------------------------------------------------------------------ |
+| GET    | `/api/memory`      | Mälukirjete loend (filtreeri ulatuse, tüübi, otsingupäringu järgi) |
+| POST   | `/api/memory`      | Looge uus mälukirje — keha: `{scope, type, content, metadata?}`    |
+| GET    | `/api/memory/[id]` | Hankige konkreetne mälukirje                                       |
+| PUT    | `/api/memory/[id]` | Värskendage mälukirjet                                             |
+| DELETE | `/api/memory/[id]` | Kustutage mälukirje                                                |
+| GET    | `/api/memory?q=`   | Otsingumälu (FTS5 + vektor) — statistika sisaldub samas vastuses   |
 
-**Autentimine:** nõuab haldussessiooni või haldusskoobiga API-võtit.
+**Auth:** Nõuab haldusseanssi või haldusulatusega API võtit.
 
 ---
 
-## Veebikonksud
+<a id="webhooks-1"></a>
 
-Halda sündmuste veebikonksude tellimusi.
+## Veebihaagi tellimused ja tarned
 
-| Meetod | Tee                             | Kirjeldus                                                                 |
-| ------ | ------------------------------- | ------------------------------------------------------------------------- |
-| GET    | `/api/webhooks`                 | Kõigi veebikonksude tellimuste loend                                      |
-| POST   | `/api/webhooks`                 | Veebikonksu tellimuse loomine — sisu: `{url, events[], secret?, active?}` |
-| GET    | `/api/webhooks/[id]`            | Konkreetse veebikonksu tellimuse hankimine                                |
-| PUT    | `/api/webhooks/[id]`            | Veebikonksu tellimuse värskendamine                                       |
-| DELETE | `/api/webhooks/[id]`            | Veebikonksu tellimuse kustutamine                                         |
-| GET    | `/api/webhooks/[id]/deliveries` | Veebikonksu edastamisajaloo loend (õnnestumiste ja tõrgete logi)          |
-| POST   | `/api/webhooks/[id]/test`       | Testisündmuse saatmine veebikonksule                                      |
+Hallake sündmuste veebihaagi tellimusi.
 
-**Autentimine:** nõuab haldussessiooni.
+| meetod | Tee                             | Kirjeldus                                                             |
+| ------ | ------------------------------- | --------------------------------------------------------------------- |
+| GET    | `/api/webhooks`                 | Loetlege kõik veebihaagi tellimused                                   |
+| POST   | `/api/webhooks`                 | Looge veebihaagi tellimus — body: `{url, events[], secret?, active?}` |
+| GET    | `/api/webhooks/[id]`            | Hankige konkreetne veebihaagi tellimus                                |
+| PUT    | `/api/webhooks/[id]`            | Veebihaagi tellimuse värskendamine                                    |
+| DELETE | `/api/webhooks/[id]`            | Kustutage veebihaagi tellimus                                         |
+| GET    | `/api/webhooks/[id]/deliveries` | Loetlege veebihaagi kohaletoimetamise ajalugu (success/failure log)   |
+| POST   | `/api/webhooks/[id]/test`       | Testsündmuse saatmine veebihaaki                                      |
 
-Täielikke sündmusetüüpe vaadake jaotisest [veebikonksude raamistik](../frameworks/WEBHOOKS.md).
+**Auth:** Nõuab juhtimisseanssi.
+
+Täielike sündmuste tüüpide kohta vaadake [Webhooksi raamistikku](../frameworks/WEBHOOKS.md).
 
 ---
 

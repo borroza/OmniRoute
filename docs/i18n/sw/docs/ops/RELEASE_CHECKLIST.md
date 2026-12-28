@@ -251,6 +251,7 @@ Fanya NOT endesha `npm run build` ikifuatiwa na `npm run build:cli` tofauti ya k
   - Hufungua Toleo GitHub kwa kubadilisha logi
   - Huambatisha visakinishi vya Electron (ikiwa vimejengwa)
 - [ ] Au kwa mikono:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

@@ -145,7 +145,7 @@ Husky-Hooks leben in `.husky/` und werden automatisch bei Git-Operationen ausgef
 
 - **vorab festlegen:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
 - **Vorschub:** schnelle deterministische Tore — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktiviert am 13.06.2026). Schließt absichtlich `test:unit` aus (langsam; abgedeckt durch den CI `test-unit` Job).
-  - Führen Sie `npm run test:unit` manuell aus, bevor Sie Release-Zweige verschieben.
+  - Führen Sie `npm run test:unit` manuell aus, bevor Sie Release-Zweige pushen.
 
 Wenn ein Hook fehlschlägt: Beheben Sie das zugrunde liegende Problem und umgehen Sie es nicht mit `--no-verify`.
 
@@ -175,7 +175,7 @@ Wichtige Änderungen: `BREAKING CHANGE:` Fußzeile oder `!` nach dem Bereich hin
 
 ### i18n
 
-- [ ] `npm run i18n:check` verlässt 0 — -Übersetzungsstatus (`.i18n-state.json`) in Synchronisierung mit Quelldokumenten (keine verschobenen Quellen im strikten Modus; Warnungsmodus-Hinweis ist für Dokumentkorrekturen in letzter Minute akzeptabel, sollte aber vor dem Markieren 0 sein)
+- [ ] `npm run i18n:check` beendet 0 — Übersetzungsstatus (`.i18n-state.json`) in Synchronisierung mit Quelldokumenten (keine verschobenen Quellen im strikten Modus; Warnungsmodus-Hinweis ist für Dokumentkorrekturen in letzter Minute akzeptabel, sollte aber vor dem Markieren 0 sein)
 - [ ] `npm run i18n:check-ui-coverage` beendet 0 — jedes UI Gebietsschema bei oder über der 80 %-Abdeckungsuntergrenze
 - [ ] `npm run i18n:sync-ui:dry` meldet 0 fehlende Schlüssel in allen 66 Zielgebietsschemas (jedes Gebietsschema außer der `en` Quelle).
 - [ ] Wenn sich die englischen Quelldokumente geändert haben, führen Sie vor dem Taggen `npm run i18n:run` aus (erfordert `OMNIROUTE_TRANSLATION_API_KEY` in `.env`).
@@ -214,7 +214,7 @@ Wenn sich `electron/` geändert hat:
 
 ### Build-Layout
 
-Das Repository verwendet drei unterschiedliche Ausgabeverzeichnisse — niemals verwechselt werden sollten:
+Das Repository verwendet drei unterschiedliche Ausgabeverzeichnisse — niemals verwechselt werden dürfen:
 
 | Verzeichnis | Zweck                                                              | Verfolgt?        |
 | ----------- | ------------------------------------------------------------------ | ---------------- |
@@ -251,6 +251,7 @@ Führen Sie NOT `npm run build` aus, gefolgt von einem separaten `npm run build:
   - Öffnet GitHub Version mit dem Änderungsprotokolltext
   - Hängt Electron -Installer an (falls erstellt)
 - [ ] Oder manuell:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -289,7 +290,7 @@ Die Radarankündigung erfolgt absichtlich mit `active: false`. Die Aktivierung i
 - [ ] Alle gestapelten Radar- PRs werden zusammengeführt und der Release-Tip CI ist grün
 - [ ] Stellen Sie es bereit und bestätigen Sie, dass Radarbildschirme standardmäßig sichtbar sind und die Feed-Synchronisierung bis zur Aktivierung inaktiv bleibt
 - [ ] Rauchen Sie `GET /planos`, `/termos`, `/privacidade` und `/reembolso` auf dem genannten Radar-Host
-- [ ] Plattenbetreiber identity/contact/address und inhabergenehmigte Rechtsprüfung im privaten Dienst
+- [ ] Plattenbetreiber identity/contact/address und inhabergenehmigte Rechtsprüfung im Privatdienst
 - [ ] Üben Sie Stripe Checkout und den signierten Webhook nur im Testmodus aus
 - [ ] Führen Sie eine verschlüsselte Transaktions-E-Mail-Zustellung mit dem genehmigten sender/domain durch
 - [ ] Nachweis der Backup-Wiederherstellung und eines überwachten, budgetbegrenzten Forschungslaufs

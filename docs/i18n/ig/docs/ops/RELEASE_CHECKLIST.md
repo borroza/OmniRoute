@@ -145,7 +145,7 @@ na-akpaghị aka, na-enweghị label ọ bụla.
 Husky hooks bi na `.husky/` ma na-arụ ọrụ git na-akpaghị aka.
 
 - **buru ụzọ mee:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **tupu igbapu:** ọnụ ụzọ ekpebi ngwa ngwa — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (2026-06-13 arụnyere). Ma ụma ewepu `test:unit` (nwayọọ; ọrụ `test-unit` CI kpuchie).
+- **tupu igbapu:** ọnụ ụzọ ekpebi ngwa ngwa — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (2026-06-13 arụnyere). Na-ama ụma na-ewepu `test:unit` (nwayọọ; ọrụ `test-unit` CI kpuchie).
   - Jiri aka gbaa `npm run test:unit` tupu ịkwanye alaka ntọhapụ.
 
 Ọ bụrụ nko daa: dozie nsogbu dị n'okpuru, ejirila `--no-verify`.
@@ -252,6 +252,7 @@ Mee NOT na-agba ọsọ `npm run build` sochiri `npm run build:cli` dị iche ma
   - Mepee ntọhapụ GitHub na ahụ mgbanwe
   - Na-agbakwunye ndị nrụnye Electron (ọ bụrụ na arụnyere ya)
 - [ ] Ma ọ bụ aka:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

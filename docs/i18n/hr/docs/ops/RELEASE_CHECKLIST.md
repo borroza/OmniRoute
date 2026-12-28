@@ -181,7 +181,7 @@ Prijelomne promjene: dodajte `BREAKING CHANGE:` podnožje ili `!` nakon opsega (
 - [ ] Ako su se izvorni engleski dokumenti promijenili, pokrenite `npm run i18n:run` (zahtijeva `OMNIROUTE_TRANSLATION_API_KEY` u `.env`) prije označavanja
 - [ ] Doprinosi prijevoda mogu se odgoditi za sljedeće izdanje ako su manji (trag u CHANGELOG)
 
-### Migracije baze podataka
+### Migracije baza podataka
 
 - [ ] Ako `src/lib/db/migrations/` ima nove datoteke:
   - [ ] Svaka migracija je idempotentna (`CREATE TABLE IF NOT EXISTS`, itd.)
@@ -234,7 +234,7 @@ npm run build:release
   └─ writes dist/BUILD_SHA       (HEAD sentinel)
 ```
 
-Pokrenite NOT `npm run build` nakon čega slijedi zasebni `npm run build:cli` za implementaciju — koristite `npm run build:release` koji radi čistu ponovnu izgradnju + sentinel u jednoj naredbi.
+Pokreni li NOT `npm run build` nakon čega slijedi zasebni `npm run build:cli` za implementaciju — koristi `npm run build:release` koji radi čistu ponovnu izgradnju + sentinel u jednoj naredbi.
 
 ### Provjera artefakta
 
@@ -251,6 +251,7 @@ Pokrenite NOT `npm run build` nakon čega slijedi zasebni `npm run build:cli` za
   - Otvara GitHub izdanje s tijelom dnevnika promjena
   - Priključuje Electron instalatere (ako su ugrađeni)
 - [ ] Ili ručno:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -279,7 +280,7 @@ Implementirajte vještine koristite lagani rsync tijek — no `npm pack`, no `np
   - Snima WebP screenshots/recordings novih značajki
   - Prilaže se bilješkama o izdanju / postu na blogu
 - [ ] Ažurirajte GitHub rasprave / Discord s najavom izdanja
-- [ ] Otvorite prekretnicu za sljedeću verziju
+- [ ] Otvaranje prekretnice za sljedeću verziju
 - [ ] Ako je kritično: prikvačite raspravu ili objavite u `news.json` za banner unutar aplikacije
 
 ### Radarska javna lansirna vrata

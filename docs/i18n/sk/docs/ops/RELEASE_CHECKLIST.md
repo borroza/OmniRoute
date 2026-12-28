@@ -113,7 +113,7 @@ automaticky bez akéhokoľvek štítku.
   - Aktualizuje odznaky README.md
 - [ ] Manuálne skontrolujte CHANGELOG.md a v prípade potreby vyčistite správy odovzdania
 - [ ] Uistite sa, že najnovšia sekcia semver v `CHANGELOG.md` sa rovná verzii `package.json`
-- [ ] Ponechajte `## [Unreleased]` ako prvú sekciu changelogu pre nadchádzajúcu prácu
+- [ ] Ponechajte si `## [Unreleased]` ako prvú sekciu changelogu pre nadchádzajúcu prácu
 - [ ] Aktualizácia `docs/openapi.yaml` → `info.version` sa musí rovnať verzii `package.json`
 
 ### Kvalita kódu
@@ -147,7 +147,7 @@ Husky hooks žijú v `.husky/` a spúšťajú sa automaticky pri operáciách gi
 - **predtlačenie:** rýchle deterministické brány — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktivované 2026-06-13). Zámerne vylučuje `test:unit` (pomalé; pokryté úlohou CI `test-unit` ).
   - Pred stlačením uvoľňovacích vetiev spustite `npm run test:unit` manuálne.
 
-Ak háčik zlyhá: opravte základný problém, neobíďte ho pomocou `--no-verify`.
+Ak hák zlyhá: opravte základný problém, neobíďte ho pomocou `--no-verify`.
 
 ### Konvenčné záväzky
 
@@ -162,7 +162,7 @@ Prerušenie zmien: pridajte pätu `BREAKING CHANGE:` alebo `!` za rozsah (napr. 
 ### Dokumentácia
 
 - [ ] `npm run check:docs-sync` passy (automatické spustenie predbežným potvrdením)
-- [ ] `npm run check:docs-all` prechádza. Jeho poradný znak `check:deprecated-versions` označuje verzie explicitne priradené k OmniRoute (3.6.xa staršie) a ignoruje dátumy.
+- [ ] `npm run check:docs-all` prechádza. Jeho poradný znak `check:deprecated-versions` označuje verzie výslovne priradené k OmniRoute (3.6.xa staršie) a ignoruje dátumy.
 - [ ] `npm run check:env-doc-sync` výstupy 0 — kód ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env zmluva je nedotknutá
 - [ ] `npm run check:doc-links` končí 0 — žiadne nefunkčné interné referencie znižovania po reštrukturalizácii
 - [ ] `docs/architecture/ARCHITECTURE.md` recenzované na storage/runtime drift
@@ -251,6 +251,7 @@ Spustite NOT `npm run build` nasledované samostatným `npm run build:cli` na na
   - Otvorí GitHub Release s telom changelogu
   - Pripája inštalačné programy Electron (ak sú vytvorené)
 - [ ] Alebo ručne:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

@@ -162,7 +162,7 @@ unit շարդեր, integration, vitest, lint/typecheck, docs-sync, `check:pack-a
 ### Փաստաթղթեր
 
 - [ ] `npm run check:docs-sync` փոխանցումներ (ավտոմատ վազում նախնական կատարմամբ)
-- [ ] `npm run check:docs-all` անցնում. Նրա խորհրդատվական `check:deprecated-versions` նշում է OmniRoute ին բացահայտ վերագրված տարբերակները (3.6.x և ավելի վաղ) և անտեսում է ամսաթվերը:
+- [ ] `npm run check:docs-all` անցնում. Դրա խորհրդատվական `check:deprecated-versions` նշում է OmniRoute ին բացահայտ վերագրված տարբերակները (3.6.x և ավելի վաղ) և անտեսում է ամսաթվերը:
 - [ ] `npm run check:env-doc-sync` դուրս է գալիս 0 — կոդը ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env պայմանագիրը անփոփոխ է
 - [ ] `npm run check:doc-links` դուրս է գալիս 0 — ոչ մի կոտրված ներքին նշագրման հղումներ վերակառուցումից հետո
 - [ ] `docs/architecture/ARCHITECTURE.md` վերանայվել է storage/runtime դրեյֆի համար
@@ -177,7 +177,7 @@ unit շարդեր, integration, vitest, lint/typecheck, docs-sync, `check:pack-a
 
 - [ ] `npm run i18n:check` դուրս է գալիս 0 — թարգմանության վիճակից (`.i18n-state.json`)՝ սկզբնաղբյուր փաստաթղթերի հետ համաժամանակյա (խիստ ռեժիմում չկա շեղված աղբյուրներ, զգուշացման ռեժիմի մասին ծանուցումն ընդունելի է վերջին րոպեին փաստաթղթերի հպումների համար, բայց պետք է լինի 0՝ նախքան հատկորոշելը)
 - [ ] `npm run i18n:check-ui-coverage` դուրս է գալիս 0 — յուրաքանչյուր UI տեղակայում 80% ծածկույթի հատակից կամ դրանից բարձր
-- [ ] `npm run i18n:sync-ui:dry` հայտնում է 0 բացակայող բանալին բոլոր 66 թիրախային տեղանքում (յուրաքանչյուր տեղանք, բացառությամբ `en` աղբյուրի)
+- [ ] `npm run i18n:sync-ui:dry` հաղորդում է 0 բացակայող բանալին բոլոր 66 թիրախային տեղանքում (յուրաքանչյուր տեղանք, բացառությամբ `en` աղբյուրի)
 - [ ] Եթե սկզբնաղբյուր անգլերեն փաստաթղթերը փոխվել են, գործարկեք `npm run i18n:run` (պահանջում է `OMNIROUTE_TRANSLATION_API_KEY` `.env` ում) նախքան հատկորոշելը
 - [ ] Թարգմանության ներդրումը կարող է հետաձգվել հաջորդ թողարկմանը, եթե փոքր է (հետքերը CHANGELOG ում)
 
@@ -251,6 +251,7 @@ npm run build:release
   - Բացում է GitHub Release-ը փոփոխության լոգի մարմնով
   - Կցում է Electron տեղադրողներին (եթե կառուցված է)
 - [ ] Կամ ձեռքով.
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -271,7 +272,7 @@ npm run build:release
   - Բացեք `/dashboard/health` → ստուգման տարբերակը, որը համապատասխանում է լարային թողարկմանը
   - Գործարկել `/v1/chat/completions` հարցումը հայտնի մատակարարի դեմ
   - Ստուգեք `/api/monitoring/health` վերադարձնում է `CLOSED` անջատիչները
-  - Հաստատեք MCP transports պատասխանը (`/mcp` HTTP, `/mcp-sse` SSE)
+  - Հաստատեք MCP transports արձագանքը (`/mcp` HTTP, `/mcp-sse` SSE)
 
 ### Հետթողարկում
 

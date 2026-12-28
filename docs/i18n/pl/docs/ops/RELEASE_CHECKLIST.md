@@ -121,7 +121,7 @@ E2E, bez żadnej etykiety.
 - [ ] `npm run lint` — 0 błędów (ostrzeżenia już istnieją)
 - [ ] `npm run typecheck:core` — czyste
 - [ ] `npm run typecheck:noimplicit:core` — czysty (ścisły)
-- [ ] `npm run check:cycles:ratchet` — w zamarzniętym suficie `metrics.cycles` (gołe `check:cycles` wychodzi 1 w dowolnym cyklu, #15281)
+- [ ] `npm run check:cycles:ratchet` — w zamrożonym suficie `metrics.cycles` (gołe `check:cycles` wychodzi 1 w dowolnym cyklu, #15281)
 - [ ] `npm run check:any-budget:t11` — w ramach budżetu
 - [ ] `npm run check:route-validation:t06` — czyste
 - [ ] `npm run check:node-runtime` — obsługiwany poziom środowiska wykonawczego met (`>=22.22.2 <23`, `>=24.0.0 <27`, per `SUPPORTED_NODE_RANGE` w `src/shared/utils/nodeRuntimeSupport.ts`; wyrównane z `package.json` `engines`)
@@ -144,7 +144,7 @@ E2E, bez żadnej etykiety.
 Haki Husky żyją w `.husky/` i działają automatycznie podczas operacji git.
 
 - **wstępne zatwierdzenie:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **przed naciśnięciem:** szybkie bramki deterministyczne — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktywacja 2026-06-13). Celowo wyklucza `test:unit` (powolny; objęty zadaniem CI `test-unit` ).
+- **przed naciśnięciem:** szybkie bramki deterministyczne — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktywowane 13.06.2026). Celowo wyklucza `test:unit` (powolny; objęty zadaniem CI `test-unit` ).
   - Uruchom `npm run test:unit` ręcznie przed wypchnięciem gałęzi wydania.
 
 Jeśli hak zawiedzie: napraw podstawowy problem, nie omijaj `--no-verify`.
@@ -162,7 +162,7 @@ Najważniejsze zmiany: dodaj stopkę `BREAKING CHANGE:` lub `!` po zakresie (np.
 ### Dokumentacja
 
 - [ ] `npm run check:docs-sync` przechodzi (automatycznie uruchamiane przed zatwierdzeniem)
-- [ ] `npm run check:docs-all` przechodzi. Jego doradcze `check:deprecated-versions` oznacza wersje wyraźnie przypisane do OmniRoute (3.6.x i wcześniejsze) i ignoruje daty.
+- [ ] `npm run check:docs-all` przechodzi. Jego doradczy `check:deprecated-versions` oznacza wersje wyraźnie przypisane do OmniRoute (3.6.x i starsze) i ignoruje daty.
 - [ ] `npm run check:env-doc-sync` wychodzi 0 — kod ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env kontrakt jest nienaruszony
 - [ ] `npm run check:doc-links` wychodzi 0 — brak zepsutych wewnętrznych odniesień do przecen po restrukturyzacji
 - [ ] `docs/architecture/ARCHITECTURE.md` sprawdzone pod kątem storage/runtime drift
@@ -241,7 +241,7 @@ Wykonaj NOT uruchom `npm run build` a następnie oddzielny `npm run build:cli`, 
 - [ ] `npm run build:release` się powiedzie i `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json` lub inne lokalne pozostałości
 - [ ] `dist/server.js` istnieje po kompilacji
-- [ ] Opcjonalne lokalne dymienie środowiska wykonawczego: `npm run dev:candidate -- validate` po tym, `npm run dev:candidate -- build` uruchamia spakowane archiwum tar na izolowanym `DATA_DIR` i sprawdza `/api/health` + `/v1/models` (zobacz [Złotą ścieżkę wkładu](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Opcjonalne lokalne dymienie środowiska uruchomieniowego: `npm run dev:candidate -- validate` po tym, `npm run dev:candidate -- build` uruchamia spakowane archiwum tar na izolowanym `DATA_DIR` i sprawdza `/api/health` + `/v1/models` (patrz [Wkład Złota Ścieżka](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Tagowanie i zwalnianie
 
@@ -251,6 +251,7 @@ Wykonaj NOT uruchom `npm run build` a następnie oddzielny `npm run build:cli`, 
   - Otwiera wydanie GitHub z treścią dziennika zmian
   - Dołącza instalatory Electron (jeśli są wbudowane)
 - [ ] Lub ręcznie:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

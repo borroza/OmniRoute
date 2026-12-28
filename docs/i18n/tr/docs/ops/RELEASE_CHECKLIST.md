@@ -178,7 +178,7 @@ Son değişiklikler: kapsamdan sonra `BREAKING CHANGE:` altbilgisini veya `!` ek
 - [ ] `npm run i18n:check` kaynak dokümanlarla senkronize olarak 0 — çeviri durumundan (`.i18n-state.json`) çıkar (katı modda sürüklenmiş kaynaklar yoktur; son dakika doküman rötuşları için uyarı modu tavsiyesi kabul edilebilir, ancak etiketlemeden önce 0 olmalıdır)
 - [ ] `npm run i18n:check-ui-coverage` %80 kapsama tabanında veya üzerindeki her UI yerel ayarından 0 — çıkar
 - [ ] `npm run i18n:sync-ui:dry` 66 hedef yerel ayarın tamamında ( `en` kaynağı dışındaki her yerel ayar) 0 eksik anahtar bildirdi
-- [ ] Kaynak İngilizce dokümanlar değiştiyse etiketlemeden önce `npm run i18n:run` çalıştırın ( `.env` içinde `OMNIROUTE_TRANSLATION_API_KEY` gerektirir)
+- [ ] Kaynak İngilizce dokümanlar değiştiyse etiketlemeden önce `npm run i18n:run` çalıştırın ( `.env` `OMNIROUTE_TRANSLATION_API_KEY` gerekir)
 - [ ] Çeviri katkıları, küçük olması durumunda bir sonraki sürüme ertelenebilir ( CHANGELOG takip edin)
 
 ### Veritabanı Geçişleri
@@ -239,7 +239,7 @@ NOT `npm run build` ve ardından — dağıtımı için ayrı bir `npm run build
 ### Yapı Doğrulaması
 
 - [ ] `npm run build:release` başarılı olur ve `dist/BUILD_SHA` == `git rev-parse --short HEAD`
-- [ ] `npm run check:pack-artifact` clean — `app.__qa_backup`, `scripts/scratch`, `package-lock.json` veya diğer yerel kalıntı yok
+- [ ] `npm run check:pack-artifact` clean — `app.__qa_backup`, `scripts/scratch`, `package-lock.json` veya başka yerel kalıntı yok
 - [ ] `dist/server.js` derlemeden sonra var
 - [ ] İsteğe bağlı yerel paketlenmiş çalışma zamanı dumanı: `npm run dev:candidate -- build` sonra `npm run dev:candidate -- validate`, paketlenmiş tarball'ı yalıtılmış bir `DATA_DIR` üzerinde başlatır ve `/api/health` + `/v1/models` kontrol eder (bkz. [Katkı Altın Yolu](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
@@ -251,6 +251,7 @@ NOT `npm run build` ve ardından — dağıtımı için ayrı bir `npm run build
   - GitHub Sürümünü değişiklik günlüğü gövdesiyle açar
   - Electron yükleyicilerini ekler (yerleşikse)
 - [ ] Veya manuel olarak:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -259,7 +260,7 @@ NOT `npm run build` ve ardından — dağıtımı için ayrı bir `npm run build
 
 ### Dağıt
 
-Dağıtma becerileri hafif rsync akışını kullanır — no `npm pack`, no `npm i -g`:
+Dağıtım becerileri hafif rsync akışını kullanır — no `npm pack`, no `npm i -g`:
 
 - [ ] Hedefle eşleşen konuşlandırma becerisini kullanın:
   - `/deploy-vps-local-cc` — yerel VPS (192.168.0.15)
@@ -288,7 +289,7 @@ Radar duyurusu kasıtlı olarak `active: false` ile gerçekleştirilir. Etkinle�
 
 - [ ] Yığılmış tüm Radar PRs birleştirilir ve serbest bırakma ucu CI yeşil olur
 - [ ] Radar ekranlarının varsayılan olarak görünür olduğunu ve yayın senkronizasyonunun etkinleştirilene kadar boşta kaldığını dağıtın ve onaylayın
-- [ ] Adlandırılmış Radar ana bilgisayarında `GET /planos`, `/termos`, `/privacidade` ve `/reembolso` dumanlayın
+- [ ] Adlandırılmış Radar ana bilgisayarında `GET /planos`, `/termos`, `/privacidade` ve `/reembolso` öğelerini dumanlayın
 - [ ] Özel hizmette kayıt operatörü identity/contact/address ve sahibi onaylı yasal inceleme
 - [ ] Stripe Checkout'u ve imzalı web kancasını yalnızca test modunda kullanın
 - [ ] Onaylanmış sender/domain ile şifrelenmiş bir işlemsel e-posta teslimatı gerçekleştirin

@@ -124,14 +124,14 @@ quality-gate, quality-extended) і зберігає швидкі та висок
 - [ ] `npm run check:cycles:ratchet` — в межах замороженої стелі `metrics.cycles` (голий `check:cycles` виходить 1 у будь-якому циклі, #15281)
 - [ ] `npm run check:any-budget:t11` — в межах бюджету
 - [ ] `npm run check:route-validation:t06` — чистий
-- [ ] `npm run check:node-runtime` — підтримує мінімальний рівень часу виконання (`>=22.22.2 <23`, `>=24.0.0 <27`, за `SUPPORTED_NODE_RANGE` у `src/shared/utils/nodeRuntimeSupport.ts`; узгоджено з `package.json` `engines`)
+- [ ] `npm run check:node-runtime` — підтримує мінімальний рівень виконання (`>=22.22.2 <23`, `>=24.0.0 <27`, за `SUPPORTED_NODE_RANGE` у `src/shared/utils/nodeRuntimeSupport.ts`; узгоджено з `package.json` `engines`)
 
 ### Тестування
 
 - [ ] `npm run test:unit` — пас
 - [ ] `npm run test:vitest` — pass (сервер MCP, autoCombo, кеш)
 - [ ] `npm run test:coverage` — гейт 60/60/60/60 задоволений (statements/lines/functions/branches)
-- [ ] `npm run test:integration` — pass (якщо зміни торкаються DB / обробників)
+- [ ] `npm run test:integration` — pass (якщо зміни торкаються DB / обробники)
 - [ ] `npm run test:combo:matrix` — pass (матриця комбінованої стратегії: детерміновано підтверджує рішення щодо вибору всіх 22 загальнодоступних стратегій маршрутизації; запускається, коли торкається комбінованої маршрутизації, вирішення стратегії або резервної логіки)
 - [ ] `RUN_COMBO_LIVE=1 npm run test:combo:live` —**optional/manual** (закритий реальний висхідний дим; створює знімок DB лише для читання з VPS `root@192.168.0.15`; звертається до реальних постачальників, коштує кредитів; ніколи не запускається в CI; пропускає чисто без шлюзу)
 - [ ] `npm run test:combo:live:vps` —**optional/manual** (Phase-3 VPS live smoke: 7 сценаріїв HTTP проти живого сервера `.15` через звичайний вузол ESM; потрібен `ssh root@192.168.0.15`; creates/deletes лише комбінації `__live_test__*` ; вражає реальних постачальників; ніколи не працює в CI)
@@ -251,6 +251,7 @@ npm run build:release
   - Відкриває випуск GitHub з тілом журналу змін
   - Підключає інсталятори Electron (якщо вбудовані)
 - [ ] Або вручну:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

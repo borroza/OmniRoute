@@ -176,7 +176,7 @@ Bryte endringer: legg til `BREAKING CHANGE:` bunntekst eller `!` etter omfanget 
 ### i18n
 
 - [ ] `npm run i18n:check` går ut av 0 — -oversettelsestilstand (`.i18n-state.json`) synkronisert med kildedokumenter (ingen drevne kilder i streng modus; advarselsmodus er akseptabelt for dokumentreparasjoner i siste liten, men bør være 0 før merking)
-- [ ] `npm run i18n:check-ui-coverage` avslutter 0 — hver UI lokale ved eller over 80 % dekningsgulvet
+- [ ] `npm run i18n:check-ui-coverage` avslutter 0 — hver UI lokalitet ved eller over 80 % dekningsgulvet
 - [ ] `npm run i18n:sync-ui:dry` rapporterer 0 manglende nøkler på tvers av alle 66 mållokaliteter (hver lokalitet unntatt `en` kilden)
 - [ ] Hvis engelske kildedokumenter er endret, kjør `npm run i18n:run` (krever `OMNIROUTE_TRANSLATION_API_KEY` i `.env`) før merking
 - [ ] Oversettelsesbidrag kan utsettes til neste utgivelse hvis mindre (spor i CHANGELOG)
@@ -251,6 +251,7 @@ Kjør NOT `npm run build` etterfulgt av en separat `npm run build:cli` for distr
   - Åpner GitHub Release med endringsloggtekst
   - Fester Electron -installatører (hvis bygget)
 - [ ] Eller manuelt:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

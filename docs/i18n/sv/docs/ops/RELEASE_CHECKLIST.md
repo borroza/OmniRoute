@@ -251,6 +251,7 @@ Kör NOT `npm run build` följt av en separat `npm run build:cli` för att distr
   - Öppnar GitHub Release med ändringsloggkropp
   - Bifogar Electron installatörer (om byggda)
 - [ ] Eller manuellt:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

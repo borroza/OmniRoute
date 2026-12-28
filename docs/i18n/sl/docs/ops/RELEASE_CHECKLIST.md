@@ -144,7 +144,7 @@ preskočijo matriko E2E brez kakršne koli oznake.
 Husky kljuke živijo v `.husky/` in se samodejno izvajajo pri operacijah git.
 
 - **vnaprej zavezati:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **predhodni pritisk:** hitra deterministična vrata — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktivirana 2026-06-13). Namenoma izključuje `test:unit` (počasen; pokriva opravilo CI `test-unit` ).
+- **predhodni pritisk:** hitra deterministična vrata — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktivirana 2026-06-13). Namerno izključuje `test:unit` (počasen; zajet z opravilom CI `test-unit` ).
   - Zaženite `npm run test:unit` ročno, preden potisnete sprostitvene veje.
 
 Če kavelj ne uspe: odpravite osnovno težavo, ne obidite z `--no-verify`.
@@ -157,7 +157,7 @@ Vse objave, vezane na izdajo, morajo slediti formatu `type(scope): subject`.
 
 **Veljavni obsegi:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers`, `executors`, `translator`, `domain`, `authz`
 
-Ključne spremembe: dodajte nogo `BREAKING CHANGE:` ali `!` za obseg (npr. `feat(api)!: drop /v0`).
+Prelomne spremembe: dodajte nogo `BREAKING CHANGE:` ali `!` za obseg (npr. `feat(api)!: drop /v0`).
 
 ### Dokumentacija
 
@@ -251,6 +251,7 @@ Ali NOT zažene `npm run build` ki mu sledi ločen `npm run build:cli` za razmes
   - Odpre izdajo GitHub s telesom dnevnika sprememb
   - Priloži namestitvene programe Electron (če so vgrajeni)
 - [ ] Ali ročno:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -268,7 +269,7 @@ Razmestite veščine, uporabite lahek tok rsync — brez `npm pack`, brez `npm i
 - [ ] Pred uvedbo potrdite `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] Zgradba se mora izvajati tam, kjer je `node_modules` resničen (glavno preverjanje ali `npm ci`'d delovno drevo — NOT simbolično povezano delovno drevo)
 - [ ] Razporejen primerek preizkusa dima:
-  - Odpri `/dashboard/health` → preveri niz različice, ki se ujema z izdajo
+  - Odprite `/dashboard/health` → preverite niz različice, ki se ujema z izdajo
   - Izvedite zahtevo `/v1/chat/completions` proti znanemu ponudniku
   - Preverite `/api/monitoring/health` vrne odklopnike `CLOSED`
   - Potrdite odziv transportov MCP (`/mcp` HTTP, `/mcp-sse` SSE)
@@ -277,7 +278,7 @@ Razmestite veščine, uporabite lahek tok rsync — brez `npm pack`, brez `npm i
 
 - [ ] Zaženi `/capture-release-evidences-cc` (spretnost kode Claude )
   - Zajame WebP screenshots/recordings novih funkcij
-  - Prilaga se opombam ob izdaji / objavi v spletnem dnevniku
+  - Prilaga se opombam ob izdaji/objavi v spletnem dnevniku
 - [ ] Posodobite razprave GitHub / Discord z obvestilom o izdaji
 - [ ] Odprite mejnik za naslednjo različico
 - [ ] Če je kritično: pripnite razpravo ali objavo v `news.json` za pasico v aplikaciji

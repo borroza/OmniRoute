@@ -151,7 +151,7 @@ Se um gancho falhar: corrija o problema subjacente, não ignore `--no-verify`.
 
 ### Confirmações Convencionais
 
-Todos os commits ligados ao lançamento devem seguir o formato `type(scope): subject`.
+Todos os commits ligados à versão devem seguir o formato `type(scope): subject`.
 
 **Tipos válidos:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
 
@@ -214,7 +214,7 @@ Se `electron/` mudou:
 
 ### Layout de construção
 
-O repositório utiliza três diretórios de saída distintos — nunca os confunda:
+O repositório utiliza três diretórios de saída distintos — nunca os mistura:
 
 | Diretório | Finalidade                                                | Rastreado?        |
 | --------- | --------------------------------------------------------- | ----------------- |
@@ -251,6 +251,7 @@ Faça NOT execute `npm run build` seguido de um `npm run build:cli` separado par
   - Abre GitHub Release com o corpo do changelog
   - Anexa instaladores Electron (se construídos)
 - [ ] Ou manualmente:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -287,7 +288,7 @@ As competências de implantação utilizam o fluxo rsync leve — no `npm pack`,
 O anúncio do Radar foi cometido intencionalmente com `active: false`. A ativação é uma alteração separada após cada item abaixo ser evidenciado:
 
 - [ ] Todos os Radar PRs empilhados são fundidos e a dica de lançamento CI é verde
-- [ ] Implemente e confirme se os ecrãs do radar estão visíveis por defeito e se a sincronização de feeds permanece inativa até à ativação
+- [ ] Implemente e confirme se os ecrãs do radar estão visíveis por defeito e a sincronização de feed permanece inativa até à ativação
 - [ ] Fume `GET /planos`, `/termos`, `/privacidade` e `/reembolso` no host Radar nomeado
 - [ ] Operadora de registo identity/contact/address e revisão legal aprovada pelo proprietário no serviço privado
 - [ ] Exercite o Stripe Checkout e o webhook assinado apenas no modo de teste

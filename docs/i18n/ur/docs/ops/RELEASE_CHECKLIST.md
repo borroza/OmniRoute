@@ -100,7 +100,7 @@ release branch پر دوبارہ توثیق کی جاتی ہے (مسلسل relea
 ### پری ریلیز
 
 - [ ] اس ریلیز کے لیے ہدف بنائے گئے تمام PRs کو `release/vX.Y.0` میں ضم کر دیا گیا ہے۔
-- [ ] اس ورژن کے لیے تمام کھلے Linear/issue آئٹمز بند کر دیے گئے ہیں یا اگلے سنگ میل کی طرف دھکیل دیے گئے ہیں۔
+- [ ] اس ورژن کے لیے تمام کھلے Linear/issue آئٹمز کو بند کر دیا گیا ہے یا اگلے سنگ میل کی طرف دھکیل دیا گیا ہے۔
 - [ ] `release/vX.Y.0` برانچ پر CI سبز
 - [ ] کوڈ میں کوئی `TODO(release)` مارکر نہیں: `grep -r "TODO(release)" src/ open-sse/`
 - [ ] Docker `runtime-os` بیس امیج اپ ٹو ڈیٹ (فی الحال `cgr.dev/chainguard/wolfi-base:latest@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd`)
@@ -251,6 +251,7 @@ npm run build:release
   - چینج لاگ باڈی کے ساتھ GitHub ریلیز کھولتا ہے۔
   - Electron انسٹالرز کو منسلک کرتا ہے (اگر بنایا گیا ہے)
 - [ ] یا دستی طور پر:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

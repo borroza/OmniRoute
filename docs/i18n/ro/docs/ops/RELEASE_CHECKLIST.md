@@ -175,7 +175,7 @@ Modificări de ruptură: adăugați `BREAKING CHANGE:` subsol sau `!` după dome
 
 ### i18n
 
-- [ ] `npm run i18n:check` iese din starea de traducere — 0 (`.i18n-state.json`) în sincronizare cu documentele sursă (fără surse deplasate în modul strict; avertismentul în modul avertisment este acceptabil pentru retușările documentelor de ultimă oră, dar ar trebui să fie 0 înainte de etichetare)
+- [ ] `npm run i18n:check` iese din starea de traducere — (`.i18n-state.json`) în sincronizare cu documentele sursă (fără surse deplasate în modul strict; avertismentul în modul avertisment este acceptabil pentru retușările de ultimă oră a documentelor, dar ar trebui să fie 0 înainte de etichetare)
 - [ ] `npm run i18n:check-ui-coverage` iese din 0 — în fiecare locație UI la sau peste pragul de acoperire de 80%
 - [ ] `npm run i18n:sync-ui:dry` raportează 0 chei lipsă în toate cele 66 de locații țintă (fiecare localitate, cu excepția sursei `en` )
 - [ ] Dacă documentele sursă în limba engleză s-au schimbat, rulați `npm run i18n:run` (necesită `OMNIROUTE_TRANSLATION_API_KEY` în `.env`) înainte de a eticheta
@@ -197,7 +197,7 @@ Modificări de ruptură: adăugați `BREAKING CHANGE:` subsol sau `!` după dome
   - [ ] Toți furnizorii au câmpuri obligatorii (`id`, `label`, `kind`, etc.)
   - [ ] `freeNote` oferit pentru noi furnizori gratuiti
   - [ ] Furnizorii OAuth au `oauthConfig` înregistrat în `src/lib/oauth/constants/oauth.ts`
-- [ ] Dacă s-a adăugat un furnizor nou: executorul corespunzător în `open-sse/executors/`
+- [ ] Dacă a fost adăugat un furnizor nou: executorul corespunzător în `open-sse/executors/`
 - [ ] Dacă nu este format OpenAI: traducător în `open-sse/translator/`
 - [ ] Modele înmatriculate în `open-sse/config/providerRegistry.ts`
 - [ ] Teste unitare în clasificarea și rutarea furnizorilor de acoperire `tests/unit/`
@@ -251,6 +251,7 @@ Rulați NOT `npm run build` urmat de un `npm run build:cli` separat pentru deplo
   - Deschide GitHub Release cu corpul jurnalului de modificări
   - Atașează instalatorii Electron (dacă sunt construite)
 - [ ] Sau manual:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -273,7 +274,7 @@ Abilitățile de implementare folosesc fluxul rsync light — no `npm pack`, no 
   - Verificați că `/api/monitoring/health` returnează întrerupătoarele `CLOSED`
   - Confirmați răspunsul transporturilor MCP (`/mcp` HTTP, `/mcp-sse` SSE)
 
-### După lansare
+### Post-lansare
 
 - [ ] Executați `/capture-release-evidences-cc` ( abilitate de cod Claude )
   - Captează WebP screenshots/recordings de noi funcții
@@ -282,7 +283,7 @@ Abilitățile de implementare folosesc fluxul rsync light — no `npm pack`, no 
 - [ ] Deschideți reperul pentru următoarea versiune
 - [ ] Dacă este critic: fixați discuția sau postați în `news.json` pentru bannerul în aplicație
 
-### Poartă publică de lansare radar
+### Radar public-poarta de lansare
 
 Anunțul Radar este comis în mod intenționat cu `active: false`. Activarea este o schimbare separată după ce fiecare element de mai jos este evidențiat:
 

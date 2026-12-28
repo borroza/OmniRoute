@@ -216,13 +216,13 @@ Ja `electron/` mainīts:
 
 Repozitorijs izmanto trīs atšķirīgus izvades direktorijus — nekad tos nesajaukt:
 
-| Direktorija | Mērķis                                                    | Izsekots?     |
-| ----------- | --------------------------------------------------------- | ------------- |
-| `src/`      | Lietojumprogrammas avots (TypeScript / TSX)               | Jā            |
-| `.build/`   | Veidot starpproduktu — `next build` izvadi (`distDir`)    | Nē (ignorēts) |
-| `dist/`     | Nosūtāms npm komplekts — ko montējis `assembleStandalone` | Nē (ignorēts) |
+| Katalogs  | Mērķis                                                    | Izsekots?     |
+| --------- | --------------------------------------------------------- | ------------- |
+| `src/`    | Lietojumprogrammas avots (TypeScript / TSX)               | Jā            |
+| `.build/` | Veidot starpproduktu — `next build` izvadi (`distDir`)    | Nē (ignorēts) |
+| `dist/`   | Nosūtāms npm komplekts — ko montējis `assembleStandalone` | Nē (ignorēts) |
 
-> **Operatora piezīme:** attālais VPS attēlu direktorijs paliek `/usr/lib/node_modules/omniroute/app/`. Tikai** in-repo** uzbūves izvade pārvietota (`app/` → `dist/`). Iemaņu izvietošana rsync `dist/` saturs attālajā `app/` dir — nav nepieciešamas VPS ceļa izmaiņas.
+> **Operatora piezīme:** attālais VPS attēlu direktorijs paliek `/usr/lib/node_modules/omniroute/app/`. Tikai** repo** uzbūves izvade pārvietota (`app/` → `dist/`). Iemaņu izvietošana rsync `dist/` saturs attālajā `app/` dir — nav nepieciešamas VPS ceļa izmaiņas.
 
 **Viena korpusa plūsma:**
 
@@ -251,6 +251,7 @@ Vai NOT palaist `npm run build` kam seko atsevišķs `npm run build:cli` — izv
   - Atver GitHub laidienu ar izmaiņu žurnāla pamattekstu
   - Pievieno Electron uzstādītājus (ja ir iebūvēti)
 - [ ] Vai manuāli:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -267,20 +268,20 @@ Izvērst prasmes izmantot vieglo rsync plūsmu — no `npm pack`, no `npm i -g`:
   - `/deploy-vps-both-cc` — gan
 - [ ] Pirms izvietošanas apstipriniet `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] Būvējumam ir jādarbojas tur, kur `node_modules` ir reāls (galvenā izrakstīšanās vai `npm ci`'d worktree — NOT simlinked workkoks)
-- [ ] Izvietotā dūmu testa instance:
+- [ ] Izvietotā dūmu testa gadījums:
   - Atvērt `/dashboard/health` → pārbaudīt versiju virkne atbilst laidienam
   - Izpildiet `/v1/chat/completions` pieprasījumu pret zināmu pakalpojumu sniedzēju
   - Pārbaudiet `/api/monitoring/health` atgriež `CLOSED` slēdžus
   - Apstipriniet MCP transports atbildi (`/mcp` HTTP, `/mcp-sse` SSE)
 
-### Pēc izlaišanas
+### Pēcizlaide
 
 - [ ] Palaist `/capture-release-evidences-cc` (Claude koda prasme)
-  - Tver jaunas funkcijas WebP screenshots/recordings
+  - Uztver WebP screenshots/recordings jaunas funkcijas
   - Pievieno izlaiduma piezīmēm/emuāra ierakstam
 - [ ] Atjauniniet GitHub Discussions / Discord ar paziņojumu par izlaišanu
 - [ ] Atvērt pagrieziena punktu nākamajai versijai
-- [ ] Ja tas ir kritisks: piespraudiet diskusiju vai ziņu `news.json`, lai iegūtu reklāmkarogu lietotnē
+- [ ] Ja tas ir kritisks: piespraudiet diskusiju vai ziņu `news.json` reklāmkarogā lietotnē
 
 ### Radara publiskās palaišanas vārti
 

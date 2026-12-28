@@ -40,7 +40,7 @@ pnpm add -g omniroute@latest --allow-build=better-sqlite3 --allow-build=@swc/cor
 omniroute
 ```
 
-> **Uživatelé pnpm:** příznak `--allow-build` je vyžadován k povolení nativních skriptů sestavení pro `better-sqlite3` a `@swc/core`. Příkaz `pnpm approve-builds -g` není podporován pro globální instalace na pnpm v11.
+> **Uživatelé pnpm:** the `--allow-build` flag is required to enable native build scripts for `better-sqlite3` and `@swc/core`. The `pnpm approve-builds -g` command is not supported for global installs on pnpm v11.
 
 ### oblouk Linux (AUR)
 
@@ -58,9 +58,11 @@ npm install
 PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm run dev
 ```
 
-> **Windows poznámka:** Ve výchozím nastavení používá OmniRoute `%APPDATA%\omniroute`, když není přítomen starší adresář `%USERPROFILE%\.omniroute`. Nastavte `DATA_DIR` pro výběr jiného umístění datového adresáře.
+> **Windows poznámka:** By default, OmniRoute uses `%APPDATA%\omniroute` when the legacy `%USERPROFILE%\.omniroute` directory is not present. Nastavte `DATA_DIR` pro výběr jiného umístění datového adresáře.
 
-> **Poznámka:** `npm install` automaticky generuje `.env` ze `.env.example` při prvním spuštění. Následné instalace nepřepíší existující `.env`, takže přizpůsobení jsou zachována. Chcete-li znovu nasadit, před opětovným spuštěním smažte `.env`.
+<!-- -->
+
+> **Poznámka:** `npm install` automaticky generuje `.env` ze `.env.example` při prvním spuštění. Subsequent installs will not overwrite an existing `.env`, so customizations are preserved. Chcete-li znovu nasadit, před opětovným spuštěním smažte `.env`.
 
 ### Docker
 
@@ -68,7 +70,7 @@ Kompletní nastavení Docker včetně profilů Compose a Caddy HTTPS naleznete [
 
 ### Desktopová aplikace (Electron)
 
-OmniRoute dodává desktop wrapper postavený na Electron 41 + electron-builder 26.10. Dostupné skripty (kořen pracovního prostoru):
+OmniRoute ships a desktop wrapper built on Electron 41 + electron-builder 26.10. Dostupné skripty (kořen pracovního prostoru):
 
 ```bash
 npm run electron:dev          # Run desktop with hot-reload
@@ -98,7 +100,7 @@ V kombinaci s env vars (`INITIAL_PASSWORD`, `OMNIROUTE_WS_BRIDGE_SECRET` atd.) v
 | ----------------------- | ---------------------------------------------------------------------------- |
 | `omniroute`             | Spustit server (`PORT=20128`, API a řídicí panel na stejném portu)           |
 | `omniroute setup`       | Řízený CLI onboarding pro heslo a prvního poskytovatele                      |
-| `omniroute doctor`      | Spusťte místní kontroly stavu bez spuštění serveru                           |
+| `omniroute doctor`      | Run local health checks without starting the server                          |
 | `omniroute providers`   | Objevujte, seznamujte, ověřujte a testujte poskytovatele ze CLI              |
 | `omniroute config`      | Konfigurace nástroje CLI — seznam, získání, nastavení, ověření konfigurací   |
 | `omniroute status`      | Řídicí panel stavu offline verze —, DB, nástroje, konfigurace                |
@@ -110,7 +112,7 @@ V kombinaci s env vars (`INITIAL_PASSWORD`, `OMNIROUTE_WS_BRIDGE_SECRET` atd.) v
 | `omniroute --no-open`   | Neotevírejte automaticky prohlížeč                                           |
 | `omniroute --help`      | Zobrazit nápovědu                                                            |
 
-Bezhlavé nastavení lze naskriptovat pomocí příznaků nebo proměnných prostředí:
+Headless setup can be scripted with flags or environment variables:
 
 ```bash
 omniroute setup --non-interactive --password "$OMNIROUTE_PASSWORD"
@@ -118,7 +120,7 @@ omniroute setup --non-interactive --add-provider --provider openai --api-key "$O
 omniroute setup --non-interactive --add-provider --provider openai --api-key "$OPENAI_API_KEY" --test-provider
 ```
 
-Spusťte místní diagnostiku bez otevření řídicího panelu:
+Run local diagnostics without opening the dashboard:
 
 ```bash
 omniroute doctor
@@ -126,7 +128,7 @@ omniroute doctor --json
 omniroute doctor --no-liveness
 ```
 
-Spravujte poskytovatele ze SSH nebo skriptů bez otevření řídicího panelu:
+Manage providers from SSH or scripts without opening the dashboard:
 
 ```bash
 omniroute providers available
@@ -140,46 +142,48 @@ omniroute providers validate
 
 ---
 
-## Konfigurace nástrojů CLI
+## Konfigurace nástroje CLI
 
 ### 1) Připojte poskytovatele a vytvořte klíč API
 
-1. Otevřete Dashboard → `Providers` a připojte alespoň jednoho poskytovatele (pomocí OAuth nebo klíče API).
+1. Otevřete Dashboard → `Providers` a připojte alespoň jednoho poskytovatele (klíč OAuth nebo API ).
 2. Otevřete Dashboard → `Endpoints` a vytvořte klíč API.
 3. (Volitelné) Otevřete Dashboard → `Combos` a nastavte svůj záložní řetězec.
 
-### 2) Nasměrujte svůj programovací nástroj
+### 2) Nasměrujte svůj kódovací nástroj
 
 ```txt
-Základní URL: http://localhost:20128/v1
-Klíč API:     [zkopírujte ze stránky Endpoint]
-Model:        if/qwen3.8-max-preview (nebo libovolný prefix poskytovatel/model)
+Base URL: http://localhost:20128/v1
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-Pokud váš editor nedokáže odeslat `Authorization: Bearer ...`, použijte místo toho tokenizovanou kompatibilní základní adresu:
+Pokud váš editor nemůže odeslat `Authorization: Bearer ...`, použijte místo toho tokenizovanou základnu kompatibility:
 
 ```txt
-Základní URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
-URL modelů: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
-URL chatu: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
-URL značek Ollama: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
+Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
+Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
+Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
 ```
 
-Funguje s Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode a sadami SDK kompatibilními s OpenAI.
+Protokol požadavků a historie použití ukládají tyto cesty s `[redacted]` místo klíče. Reverzní proxy nebo přístupový protokol před OmniRoute stále vidí úplné URL, takže upřednostňujte záhlaví `Authorization` kdykoli je může editor odeslat.
+
+Funguje s kódem Claude, Codex CLI, Cursor, Cline, OpenClaw, OpenCode a SDKs kompatibilním s OpenAI.
 
 #### Automatická konfigurace pomocí `setup-*`
 
-Místo ručního vkládání základní adresy URL a klíče nechte OmniRoute zapsat vlastní konfiguraci každého nástroje z aktuálního katalogu modelů. Pro každý nástroj slouží jeden příkaz:
+Místo ručního vkládání základního URL a klíče nechte OmniRoute napsat vlastní konfiguraci každého nástroje z katalogu živých modelů. Jeden příkaz na nástroj:
 
 ```bash
-omniroute setup-codex        # profily ~/.codex/<name>.config.toml
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
-omniroute setup-opencode     # ~/.config/opencode/opencode.json (kompatibilní s OpenAI)
-omniroute setup-cline        # nastavení CLI Cline a rozšíření VS Code
+omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # vypíše postup v aplikaci Cursor
-omniroute setup-roo          # import do Roo Code a ukazatel autoImport
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -187,11 +191,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-Každý z nich podporuje `--remote <url> --api-key <key>` pro konfiguraci místního nástroje vůči **vzdálenému** OmniRoute a také `--dry-run` pro náhled. Chcete-li spustit CLI se správně vloženými proměnnými prostředí, aniž by se zapsala jakákoli konfigurace, použijte obecný spouštěč `omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini); původní spouštěče pro jednotlivé nástroje `omniroute launch` (Claude Code) a `omniroute launch-codex` (Codex) zůstávají k dispozici.
+Každý přijímá `--remote <url> --api-key <key>` pro konfiguraci místního nástroje proti a** vzdálený** OmniRoute plus `--dry-run` pro náhled. Chcete-li spustit CLI s vloženým správným env a bez napsané konfigurace, použijte obecný launcher `omniroute run <target>` (claude, codex, aider, husa, opencode, qwen, gemini); starší spouštěče jednotlivých nástrojů `omniroute launch` (Claude Code) a `omniroute launch-codex` (Codex) zůstávají k dispozici.
 
-Úplnou tabulku (co jednotlivé příkazy zapisují, všechny příznaky, místní oproti vzdálenému režimu a konvence `/v1` pro základní URL) najdete v části **[Integrace CLI](./CLI-INTEGRATIONS.md)**.
+Úplnou tabulku (co zapisuje každý příkaz, každý příznak, místní vs. vzdálený, konvence base-URL `/v1` ), viz** [Integrace CLI](./CLI-INTEGRATIONS.md)** .
 
-Podrobnou konfiguraci jednotlivých nástrojů (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot a další) najdete ve vyhrazené **[příručce nástrojů CLI](../reference/CLI-TOOLS.md)**.
+Podrobnou konfiguraci pro jednotlivé nástroje (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot a další) najdete ve vyhrazeném** [CLI Průvodce nástroji](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -254,9 +258,9 @@ Nebo, když je `mcpTransport` `streamable-http` (nastavte jej na `/dashboard/mcp
 
 Klíč se pohybuje jako `Authorization: Bearer <api-key>` (viz [MCP Server → Vzdálený přístup](../frameworks/MCP-SERVER.md#remote-access-manage-scope-bypass) pro vzdálené hostitele; vzdálený klíč potřebuje `mcp:connect` plus jeho rozsahy read/write ).
 
-**Kompletní dokumentace MCP :** [MCP Server nástroje README](../../open-sse/mcp-server/README.md) — 110, konfigurace IDE, klienti Python/TS/Go. Reference operátora pro nástroje komprese CCR/dedup (značky, předpoklady, rozsahy jednotlivých nástrojů, stránkování vyhledávání, diagnostika): [Compression Engines → Předpoklady / příručka operátora](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
+**Kompletní dokumentace MCP :** [MCP Server nástroje README](../../open-sse/mcp-server/README.md) —, konfigurace IDE, klienti Python/TS/Go. Reference operátora pro nástroje komprese CCR/dedup (značky, předpoklady, rozsahy jednotlivých nástrojů, stránkování vyhledávání, diagnostika): [Compression Engines → Předpoklady / příručka operátora](../compression/COMPRESSION_ENGINES.md#prerequisites--operator-guide-ccr--session-dedup).
 
-### A2A Setup (Protokol Agent-to-Agent)
+### Nastavení A2A (Protokol agent-agent)
 
 Ověřte kartu agenta:
 
@@ -264,7 +268,7 @@ Ověřte kartu agenta:
 curl http://localhost:20128/.well-known/agent.json
 ```
 
-Odeslat úkol:
+Pošlete úkol:
 
 ```bash
 curl -X POST http://localhost:20128/a2a \
@@ -359,49 +363,49 @@ export npm_config_fund=false
 export npm_config_audit=false
 
 do_build() {
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
+  local _gyp_arch
+  case "$XBPS_TARGET_MACHINE" in
+    aarch64*) _gyp_arch=arm64 ;;
+    armv7*|armv6*) _gyp_arch=arm ;;
+    i686*) _gyp_arch=ia32 ;;
+    *) _gyp_arch=x64 ;;
+  esac
 
-	NODE_ENV=development npm ci --ignore-scripts
-	npm run build
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
+  NODE_ENV=development npm ci --ignore-scripts
+  npm run build
+  cp -r .next/static .next/standalone/.next/static
+  [ -d public ] && cp -r public .next/standalone/public || true
 
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
+  local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+  (cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
 
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
+  local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
+  mkdir -p "$_bs3_release"
+  cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
 
-	rm -rf .next/standalone/node_modules/@img
+  rm -rf .next/standalone/node_modules/@img
 
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
+  for _mod in pino-abstract-transport split2 process-warning; do
+    cp -r "node_modules/$_mod" .next/standalone/node_modules/
+  done
 }
 
 do_check() {
-	npm run test:unit
+  npm run test:unit
 }
 
 do_install() {
-	vmkdir usr/lib/omniroute/.next
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
+  vmkdir usr/lib/omniroute/.next
+  vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
 
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
+  for _d in \
+    .next/standalone/.next/server/app/dashboard \
+    .next/standalone/.next/server/app/dashboard/settings \
+    .next/standalone/.next/server/app/dashboard/providers; do
+    touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
+  done
 
-	cat > "${WRKDIR}/omniroute" <<'EOF'
+  cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
 export PORT="${PORT:-20128}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
@@ -409,11 +413,11 @@ export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
 exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
 EOF
-	vbin "${WRKDIR}/omniroute"
+  vbin "${WRKDIR}/omniroute"
 }
 
 post_install() {
-	vlicense LICENSE
+  vlicense LICENSE
 }
 ```
 

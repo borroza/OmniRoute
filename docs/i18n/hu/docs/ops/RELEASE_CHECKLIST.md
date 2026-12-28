@@ -144,25 +144,25 @@ automatikusan, címke nélkül is kihagyják az E2E-mátrixot.
 A Husky hookok `.husky/` -ban élnek, és automatikusan futnak a git műveleteken.
 
 - **előzetes lekötés:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **előnyomás:** gyors determinisztikus kapuk — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktiválva 2026-06-13). Szándékosan kizárja `test:unit` (lassú; lefedi a CI `test-unit` feladat).
+- **pre-push:** gyors determinisztikus kapuk — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (aktiválva 2026-06-13). Szándékosan kizárja `test:unit` (lassú; lefedi a CI `test-unit` feladat).
   - Futtassa manuálisan `npm run test:unit` mielőtt megnyomná a kioldóágakat.
 
 Ha egy horog meghibásodik: javítsa ki a mögöttes problémát, ne hagyja ki `--no-verify`-val.
 
-### Hagyományos kötelezettségek
+### Conventional Commits
 
 Minden kiadáshoz kötött véglegesítésnek `type(scope): subject` formátumot kell követnie.
 
-**Érvényes típusok:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
+**Valid types:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
 
-**Érvényes körök:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker` `authz` `ci`, `mcp`, `a2a`, `memory`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers` `executors`, `translator` `skills` `domain`
+**Valid scopes:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker` `authz` `ci`, `mcp`, `a2a`, `memory`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers` `executors`, `translator` `skills` `domain`
 
 Törőmódosítások: a hatókör után adjon hozzá `BREAKING CHANGE:` láblécet vagy `!` (pl. `feat(api)!: drop /v0`).
 
 ### Dokumentáció
 
-- [ ] `npm run check:docs-sync` megfelel (automatikus futás előzetes véglegesítéssel)
-- [ ] `npm run check:docs-all` passzol. Tanácsadó `check:deprecated-versions` -je megjelöli a kifejezetten OmniRoute (3.6.x és korábbi) tulajdonított verziókat, és figyelmen kívül hagyja a dátumokat.
+- [ ] `npm run check:docs-sync` igazolványok (automatikus futás előzetes véglegesítéssel)
+- [ ] `npm run check:docs-all` passes. Tanácsadó `check:deprecated-versions` -je megjelöli a kifejezetten OmniRoute (3.6.x és korábbi) tulajdonított verziókat, és figyelmen kívül hagyja a dátumokat.
 - [ ] `npm run check:env-doc-sync` kilép 0 — kód ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env szerződés sértetlen
 - [ ] `npm run check:doc-links` kilép 0 — nincs törött belső leárazási hivatkozás a szerkezetátalakítás után
 - [ ] `docs/architecture/ARCHITECTURE.md` értékelte a következőt: storage/runtime drift
@@ -181,7 +181,7 @@ Törőmódosítások: a hatókör után adjon hozzá `BREAKING CHANGE:` lábléc
 - [ ] Ha a forrás angol dokumentumok megváltoztak, futtassa `npm run i18n:run` ( `.env`-ben `OMNIROUTE_TRANSLATION_API_KEY` szükséges) a címkézés előtt
 - [ ] A fordítási hozzájárulások elhalaszthatók a következő kiadásra, ha kisebbek ( CHANGELOG nyelvű szám)
 
-### Adatbázis-migrációk
+### Database Migrations
 
 - [ ] Ha `src/lib/db/migrations/` új fájlokat tartalmaz:
   - [ ] Minden migráció idempotens (`CREATE TABLE IF NOT EXISTS` stb.)
@@ -251,6 +251,7 @@ NOT futtassa `npm run build` majd egy külön `npm run build:cli` — telepíté
   - Megnyitja GitHub kiadást változásnapló törzsével
   - Rögzíti Electron telepítőket (ha beépítették)
 - [ ] Vagy manuálisan:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -287,10 +288,10 @@ A készségek telepítése a könnyű rsync flow használatával — no `npm pac
 A Radar bejelentését szándékosan követték el `active: false`. Az aktiválás egy külön változás, miután minden alábbi tétel igazolt:
 
 - [ ] Az összes egymásra helyezett Radar PRs össze van vonva, és a kioldócsúcs CI zöld színű
-- [ ] Telepítse és ellenőrizze, hogy a radarképernyők alapértelmezés szerint láthatók-e, és a hírcsatorna szinkronizálása tétlen marad a feliratkozásig
-- [ ] Füstölje el `GET /planos`, `/termos`, `/privacidade` és `/reembolso` elnevezést a Radar gazdagépen
+- [ ] Telepítse és ellenőrizze, hogy a radarképernyők alapértelmezés szerint láthatók-e, és a hírcsatorna szinkronizálása tétlen marad a regisztrációig
+- [ ] Füstöljön `GET /planos`, `/termos`, `/privacidade` és `/reembolso` a nevezett Radar gazdagépen
 - [ ] Lemezkezelő identity/contact/address és tulajdonos által jóváhagyott jogi felülvizsgálat a magánszolgáltatásban
-- [ ] A Stripe Checkout gyakorlat és az aláírt webhook csak teszt módban használható
+- [ ] A Stripe Checkout gyakorlatot és az aláírt webhookot csak teszt módban végezze
 - [ ] Gyakoroljon egy titkosított tranzakciós e-mail kézbesítést a jóváhagyott sender/domain val
 - [ ] Bizonyítsa be a biztonsági mentés visszaállítását és egy felügyelt, költségvetéssel korlátozott kutatási futtatást
 - [ ] Az adományozási bizonyítékok elfogadása előtt hagyja jóvá a BRL/PIX felülvizsgálati szabályzatát

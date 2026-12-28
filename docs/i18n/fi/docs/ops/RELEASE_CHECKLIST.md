@@ -139,7 +139,7 @@ automaattisesti ilman tunnistetta.
 - [ ] `npm run test:protocols:e2e` — pass (MCP/A2A muutokset)
 - [ ] `npm run test:ecosystem` — pass
 
-### Koukut (husky validoitu)
+### Koukut (Husky validoitu)
 
 Husky-koukut elävät `.husky/` ja toimivat automaattisesti git-toiminnoissa.
 
@@ -241,7 +241,7 @@ Suorita NOT `npm run build` ja sen jälkeen erillinen `npm run build:cli` — k�
 - [ ] `npm run build:release` onnistuu ja `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — ei `app.__qa_backup`, `scripts/scratch`, `package-lock.json` tai muita paikallisia jäämiä
 - [ ] `dist/server.js` on olemassa rakentamisen jälkeen
-- [ ] Valinnainen paikallinen paketoitu ajonaikainen savu: `npm run dev:candidate -- validate` sen jälkeen, kun `npm run dev:candidate -- build` käynnistää pakatun tarballin eristetylle `DATA_DIR` lle ja tarkistaa `/api/health` + `/v1/models` (katso [Kultainen polku](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) ).
+- [ ] Valinnainen paikallinen pakattu ajonaikainen savu: `npm run dev:candidate -- validate` jälkeen `npm run dev:candidate -- build` käynnistää pakatun tarballin eristetylle `DATA_DIR` lle ja tarkistaa `/api/health` + `/v1/models` (katso [Kultainen polku](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) ).
 
 ### Merkintä ja julkaisu
 
@@ -251,6 +251,7 @@ Suorita NOT `npm run build` ja sen jälkeen erillinen `npm run build:cli` — k�
   - Avaa GitHub julkaisun muutoslokin rungolla
   - Kiinnittää Electron -asentimet (jos rakennettu)
 - [ ] Tai manuaalisesti:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -266,7 +267,7 @@ Ota käyttöön taidot käyttämällä kevyttä rsync-virtausta — no `npm pack
   - `/deploy-vps-akamai-cc` — Akamai VPS (69.164.221.35)
   - `/deploy-vps-both-cc` — molemmat
 - [ ] Vahvista `dist/BUILD_SHA` == `git rev-parse --short HEAD` ennen käyttöönottoa
-- [ ] Rakennuksen on suoritettava siellä, missä `node_modules` on todellinen (pääkassa tai `npm ci`'d -työpuu — NOT symlinkitetty työpuu)
+- [ ] Koonnoksen on suoritettava siellä, missä `node_modules` on todellinen (pääkassa tai `npm ci`'d -työpuu — NOT symbolinen työpuu)
 - [ ] Savutestin käyttöön otettu esiintymä:
   - Avaa `/dashboard/health` → tarkista versiomerkkijono, joka vastaa julkaisua
   - Suorita `/v1/chat/completions` pyyntö tunnettua palveluntarjoajaa vastaan
@@ -286,8 +287,8 @@ Ota käyttöön taidot käyttämällä kevyttä rsync-virtausta — no `npm pack
 
 Tutka-ilmoitus on tarkoituksella sitoutunut `active: false`. Aktivointi on erillinen muutos sen jälkeen, kun jokainen alla oleva kohta on todistettu:
 
-- [ ] Kaikki pinotut tutka PRs on yhdistetty ja vapautuskärjen CI on vihreä
-- [ ] Ota käyttöön ja varmista, että tutkanäytöt ovat näkyvissä oletuksena ja syötteiden synkronointi pysyy käyttämättömänä, kunnes otat käyttöön
+- [ ] Kaikki pinottu Radar PRs on yhdistetty ja vapautuskärjen CI on vihreä
+- [ ] Ota käyttöön ja varmista, että tutkanäytöt ovat oletuksena näkyvissä ja että syötteiden synkronointi pysyy käyttämättömänä, kunnes otat käyttöön
 - [ ] Smoke `GET /planos`, `/termos`, `/privacidade` ja `/reembolso` nimetyllä tutka-isännällä
 - [ ] Levyoperaattori identity/contact/address ja omistajan hyväksymä oikeudellinen tarkistus yksityisessä palvelussa
 - [ ] Harjoitus Stripe Checkout ja allekirjoitettu webhook vain testitilassa

@@ -251,6 +251,7 @@ Voer NOT voer `npm run build` uit, gevolgd door een afzonderlijke `npm run build
   - Opent GitHub -release met changelog-tekst
   - Bevestigt Electron -installatieprogramma's (indien gebouwd)
 - [ ] Of handmatig:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

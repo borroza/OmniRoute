@@ -111,8 +111,8 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
   - בליטות `package.json`, `electron/package.json`
   - מחדש `CHANGELOG.md` מ-git commits מאז התג האחרון
   - מעדכן את תגי README.md
-- [ ] סקור באופן ידני CHANGELOG.md ונקה הודעות commit במידת הצורך
-- [ ] ודא שקטע הסמר האחרון ב- `CHANGELOG.md` שווה ל- `package.json`
+- [ ] בדוק באופן ידני CHANGELOG.md ונקה הודעות commit במידת הצורך
+- [ ] ודא שהסעיף האחרון ב- `CHANGELOG.md` שווה ל- `package.json`
 - [ ] שמור `## [Unreleased]` כקטע יומן השינויים הראשון לעבודה הקרובה
 - [ ] עדכון `docs/openapi.yaml` → `info.version` חייב להיות שווה לגרסת `package.json`
 
@@ -144,7 +144,7 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 האסקי הוקס חיים ב- `.husky/` ופועלים אוטומטית בפעולות Git.
 
 - **התחייבות מראש:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **דחיפה מראש:** שערים דטרמיניסטיים מהירים — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (הופעל 2026-06-13). מוציא בכוונה `test:unit` (איטי; מכוסה בעבודת CI `test-unit` ).
+- **דחיפה מראש:** שערים דטרמיניסטיים מהירים — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (הופעל 2026-06-13). מוציא בכוונה `test:unit` (איטי; מכוסה על ידי עבודת CI `test-unit` ).
   - הפעל `npm run test:unit` באופן ידני לפני דחיפת ענפי שחרור.
 
 אם הוק נכשל: תקן את הבעיה הבסיסית, אל תעקוף עם `--no-verify`.
@@ -153,7 +153,7 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 
 כל ההתחייבויות הקשורות לשחרור חייבות להיות בפורמט `type(scope): subject`.
 
-**סוגים תקפים:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
+**סוגים חוקיים:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
 
 **היקפים תקפים:** `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers`, `executors`, `translator`, `domain` `authz`
 
@@ -162,9 +162,9 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 ### תיעוד
 
 - [ ] אישורי `npm run check:docs-sync` (הפעלה אוטומטית על ידי התחייבות מראש)
-- [ ] `npm run check:docs-all` עובר. ה- `check:deprecated-versions` המייעצי שלו מסמן גרסאות המיוחסות במפורש ל- OmniRoute (3.6.x ומעלה) ומתעלם מתאריכים.
+- [ ] `npm run check:docs-all` עובר. `check:deprecated-versions` המייעצת שלו מסמן גרסאות המיוחסות במפורש ל- OmniRoute (3.6.x ומעלה) ומתעלם מתאריכים.
 - [ ] `npm run check:env-doc-sync` exits 0 — code ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env חוזה שלם
-- [ ] `npm run check:doc-links` יוצא מ-0 — ללא אזכורים פנימיים שבורים לאחר ארגון מחדש
+- [ ] `npm run check:doc-links` יוצא מ-0 — ללא הפניות פנימיות שבורות לאחר ארגון מחדש
 - [ ] `docs/architecture/ARCHITECTURE.md` נבדק עבור storage/runtime drift
 - [ ] `docs/guides/TROUBLESHOOTING.md` נבדק עבור env var וסחיפה תפעולית
 - [ ] אם `.env.example` השתנה: `docs/reference/ENVIRONMENT.md` עודכן
@@ -216,9 +216,9 @@ quality-gate, quality-extended) ומשאיר את שערי הבדיקה המהי
 
 המאגר משתמש בשלוש ספריות פלט נפרדות — אף פעם לא מערבבים ביניהן:
 
-| מַדרִיך   | מַטָרָה                                                     | במעקב?        |
+| מַדרִיך     | מַטָרָה                                                        | במעקב?        |
 | --------- | ----------------------------------------------------------- | ------------- |
-| `src/`    | מקור יישום (TypeScript / TSX)                               | כֵּן          |
+| `src/`    | מקור יישום (TypeScript / TSX)                               | כֵּן            |
 | `.build/` | בניית תוצרי ביניים — `next build` (`distDir`)               | לא (בגייגנור) |
 | `dist/`   | חבילת npm — הניתן למשלוח מורכבת על ידי `assembleStandalone` | לא (בגייגנור) |
 
@@ -251,6 +251,7 @@ npm run build:release
   - פותח GitHub Release עם גוף השינויים
   - מצרף מתקיני Electron (אם בנויים)
 - [ ] או ידנית:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

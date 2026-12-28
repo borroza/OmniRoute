@@ -115,7 +115,7 @@ quality-gate، quality-extended) عبور میکند و گیتهای سریع و
   - نشان های README.md را به روز می کند
 - [ ] به صورت دستی CHANGELOG.md بررسی کنید و در صورت نیاز پیام های commit را پاک کنید
 - [ ] اطمینان حاصل کنید که آخرین بخش semver در `CHANGELOG.md` برابر با نسخه `package.json` است
-- [ ] `## [Unreleased]` به عنوان اولین بخش تغییرات برای کارهای آینده نگه دارید
+- [ ] `## [Unreleased]` به عنوان اولین بخش تغییرات ثبت برای کارهای آینده نگه دارید
 - [ ] به روز رسانی `docs/openapi.yaml` → `info.version` باید با نسخه `package.json` برابری کند
 
 ### کیفیت کد
@@ -153,7 +153,7 @@ quality-gate، quality-extended) عبور میکند و گیتهای سریع و
 
 ### تعهدات متعارف
 
-همه کامیتهای آزادسازی باید از فرمت `type(scope): subject` پیروی کنند.
+همه کامیت های آزادسازی باید از فرمت `type(scope): subject` پیروی کنند.
 
 **انواع معتبر:** `feat`، `fix`، `refactor`، `docs`، `test`، `chore`، `perf`، `style`، `ci`
 
@@ -166,7 +166,7 @@ quality-gate، quality-extended) عبور میکند و گیتهای سریع و
 - [ ] پاسهای `npm run check:docs-sync` (اجرای خودکار با پیشارتکاب)
 - [ ] `npm run check:docs-all` می گذرد. `check:deprecated-versions` مشاوره ای آن نسخه هایی را که صریحاً به OmniRoute نسبت داده شده است (3.6.x و قبل از آن) پرچم می دهد و تاریخ ها را نادیده می گیرد.
 - [ ] `npm run check:env-doc-sync` خارج شد 0 کد — ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env قرارداد دست نخورده است
-- [ ] `npm run check:doc-links` از 0 — خارج می شود، هیچ مرجع نشانه گذاری داخلی شکسته پس از بازسازی
+- [ ] `npm run check:doc-links` از 0 — خارج می شود، پس از بازسازی، هیچ مرجع نشانه گذاری داخلی شکسته ای وجود ندارد
 - [ ] `docs/architecture/ARCHITECTURE.md` برای storage/runtime drift بررسی شد
 - [ ] `docs/guides/TROUBLESHOOTING.md` برای env var و عملیات رانش بررسی شد
 - [ ] اگر `.env.example` تغییر کرد: `docs/reference/ENVIRONMENT.md` به روز شد
@@ -178,10 +178,10 @@ quality-gate، quality-extended) عبور میکند و گیتهای سریع و
 ### i18n
 
 - [ ] `npm run i18n:check` از حالت ترجمه 0 — (`.i18n-state.json`) در هماهنگی با اسناد منبع خارج می شود (هیچ منبع جابجایی در حالت سختگیرانه وجود ندارد؛ توصیه حالت هشدار برای لمس اسناد لحظه آخری قابل قبول است، اما باید قبل از برچسب زدن 0 باشد)
-- [ ] `npm run i18n:check-ui-coverage` 0 — در هر منطقه UI در یا بالاتر از سطح پوشش 80٪ خارج می شود
-- [ ] `npm run i18n:sync-ui:dry` 0 کلید از دست رفته را در تمام 66 منطقه هدف (هر محلی به جز منبع `en` ) گزارش میکند.
+- [ ] `npm run i18n:check-ui-coverage` 0 — در هر منطقه UI در سطح پوشش 80٪ یا بالاتر از آن خارج می شود
+- [ ] `npm run i18n:sync-ui:dry` 0 کلید گم شده را در تمام 66 منطقه هدف گزارش می کند (هر محلی به جز منبع `en` )
 - [ ] اگر اسناد انگلیسی منبع تغییر کرد، `npm run i18n:run` اجرا کنید ( `OMNIROUTE_TRANSLATION_API_KEY` در `.env` نیاز دارد) قبل از برچسب زدن
-- [ ] اگر جزئی باشد، میتوان مشارکتهای ترجمه را به نسخه بعدی موکول کرد (آهنگ در CHANGELOG)
+- [ ] اگر جزئی باشد، میتوان مشارکتهای ترجمه را به نسخه بعدی موکول کرد (تراک در CHANGELOG)
 
 ### مهاجرت های پایگاه داده
 
@@ -216,7 +216,7 @@ quality-gate، quality-extended) عبور میکند و گیتهای سریع و
 
 ### Build Layout
 
-این مخزن از سه دایرکتوری خروجی مجزا استفاده می کند — هرگز آنها را با هم مخلوط نمی کند:
+مخزن از سه دایرکتوری خروجی مجزا استفاده می کند — هرگز آنها را با هم مخلوط نمی کند:
 
 | دایرکتوری | هدف                                                      | پیگیری شد؟            |
 | --------- | -------------------------------------------------------- | --------------------- |
@@ -241,7 +241,7 @@ NOT اجرا کنید `npm run build` و به دنبال آن یک `npm run buil
 ### اعتبار سنجی مصنوع
 
 - [ ] `npm run build:release` موفق می شود و `dist/BUILD_SHA` == `git rev-parse --short HEAD`
-- [ ] `npm run check:pack-artifact` تمیز — بدون `app.__qa_backup`, `scripts/scratch`, `package-lock.json`, یا باقی مانده محلی دیگر
+- [ ] `npm run check:pack-artifact` تمیز — بدون `app.__qa_backup`, `scripts/scratch`, `package-lock.json`, یا باقی مانده های محلی دیگر
 - [ ] `dist/server.js` بعد از ساخت وجود دارد
 - [ ] دود بسته بندی شده محلی اختیاری در زمان اجرا: `npm run dev:candidate -- validate` بعد از `npm run dev:candidate -- build` تاربال بسته بندی شده را روی `DATA_DIR` ایزوله چک می کند و `/api/health` + `/v1/models` بررسی می کند ( [به Contribution Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) مراجعه کنید)
 
@@ -253,6 +253,7 @@ NOT اجرا کنید `npm run build` و به دنبال آن یک `npm run buil
   - انتشار GitHub را با بدنه تغییرات باز می کند
   - نصب کننده های Electron را (در صورت ساخته شدن) وصل می کند
 - [ ] یا به صورت دستی:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

@@ -10,13 +10,12 @@ OmniRoute liefert eine Familie von `setup-*` -Befehlen aus, die einen Codierungs
 
 Der Katalog und die Automatisierungsbefehle decken verschiedene Werkzeugsätze ab:
 
-| Oberfläche                     | Zählen             | Was es bedeutet                                                                                                                               |
-| ------------------------------ | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Werkzeugkatalog                | 39                 | Dokumentierte Codierungstools und Agents, einschließlich manueller und IDE -Integrationen                                                     |
-| `omniroute setup-omp`          | Oh mein Pi (`omp`) | `~/.omp/agent/models.yml` (`providers.omniroute`, Schlüssel über env-var NAME) + optional `modelRoles` in `~/.omp/agent/config.yml` einbinden | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup` | Beide |
-| `omniroute run <target>`       | 8                  | Starten Sie Adapter, die den Endpunkt, die Anmeldeinformationen und das Modell des Ziels bereitstellen                                        |
-| `omniroute configure <target>` | 12                 | Interaktive Konfigurationsrezepte, unterstützt durch `setup-*` -Befehle                                                                       |
-| `setup-*` Befehle              | 16                 | Registrierte Setup-Befehle, einschließlich guided/manual -Editor-Setup                                                                        |
+| Oberfläche                     | Zählen | Was es bedeutet                                                                                        |
+| ------------------------------ | ------ | ------------------------------------------------------------------------------------------------------ |
+| Werkzeugkatalog                | 39     | Dokumentierte Codierungstools und Agents, einschließlich manueller und IDE -Integrationen              |
+| `omniroute run <target>`       | 8      | Starten Sie Adapter, die den Endpunkt, die Anmeldeinformationen und das Modell des Ziels bereitstellen |
+| `omniroute configure <target>` | 12     | Interaktive Konfigurationsrezepte, unterstützt durch `setup-*` -Befehle                                |
+| `setup-*` Befehle              | 16     | Registrierte Setup-Befehle, einschließlich guided/manual -Editor-Setup                                 |
 
 Die Zählungen spiegeln das [Tool-Manifest](../../config/cli-tools-manifest.json) und [die Befehlsregistrierung](../../bin/cli/commands/registry.mjs) am 17.11.2026 wider. Ein Katalogeintrag impliziert keinen Startadapter. Den vollständigen Bestand finden Sie im [CLI Werkzeugkatalog](../reference/CLI-TOOLS.md).
 
@@ -40,7 +39,7 @@ Informationen zum einmaligen, handschriftlichen Basis-Setup der beiden umfassend
 
 - [Claude Code-Konfiguration](./CLAUDE-CODE-CONFIGURATION.md)
 - [Codex CLI -Konfiguration](./CODEX-CLI-CONFIGURATION.md)
-- [Remote-Modus](./REMOTE-MODE.md) — -Laufwerk ein Remote- OmniRoute (VPS / Tailnet) von Ihrem Laptop aus
+- [Im Remote-Modus](./REMOTE-MODE.md) steuern Sie — ein Remote- OmniRoute (VPS /Tailnet) von Ihrem Laptop aus
 - [VS Code Copilot Chat](./VSCODE-COPILOT.md) — die OmniCopilot Erweiterung; Es kann diese `setup-*` -Befehle auch aus dem Editor heraus für Sie ausführen
 
 ---
@@ -67,6 +66,7 @@ Jeder Befehl ehrt die** aktiven Kontext** (festgelegt mit `omniroute connect`, s
 | `omniroute setup-gemini`   | Gemini CLI (native Gemini API) | Auswahl und Modell `~/.gemini/settings.json` — -Authentifizierung; `~/.gemini/.env` — Schlüssel, Server-Root und Gemini -Umgebung                                                                           | `--remote` `--context` `--api-key` `--model` `--yes` `--dry-run` `--port` `--gemini-home` `--settings-path` `--env-path`                   | Beide            |
 | `omniroute setup-5dive`    | 5dive (Agentenflotte)          | Nichts unter `$HOME` — schreibt einen 5-Tauchgang** Authentifizierungsprofil** (`/var/lib/5dive/auth-profiles/<name>/`) über `5dive agent auth set`; Nur Root, läuft auf dem Flottenhost                    | `--remote` `--api-key` `--model` `--auth-profile` `--agent` `--byo-provider` `--fivedive-bin` `--no-sudo` `--yes` `--dry-run` `--port`     | Beide            |
 | `omniroute setup-whycodes` | WhyCodes                       | WhyCodes `config.toml` (`[providers.omniroute]` + `[default_model]`); Der Pfad ist `$WHYCODES_HOME/config.toml` oder `~/.whycodes/config.toml`                                                              | `--remote` `--api-key` `--model` `--yes` `--dry-run` `--port` `--config-path`                                                              | Beide            |
+| `omniroute setup-omp`      | Oh mein Pi (`omp`)             | `~/.omp/agent/models.yml` (`providers.omniroute`, Schlüssel über env-var NAME) + optional `modelRoles` in `~/.omp/agent/config.yml` einbinden                                                               | `--remote` `--api-key` `--model` `--role` `--roles-all` `--yes` `--dry-run` `--port` `--config-path` `--settings-path` `--backup`          | Beide            |
 | `omniroute run <target>`   | Laufzeitstart (generisch)      | Nichts — spawnt `claude`/`codex`/`aider`/`goose`/`opencode`/`qwen`/`gemini`/`whycodes` mit der richtigen Umgebung und den richtigen Argumenten; Qwen und Gemini nutzen ein vorübergehend isoliertes Zuhause | `--remote` `--base-url` `--context` `--provider` `--model` `--api-key` `--api-key-env` `--dry-run` `--json` `--port` `--profile` `--token` | Beide            |
 | `omniroute launch`         | Claude -Code                   | Nichts — erzeugt `claude` mit `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` Injektion                                                                                                                         | `--remote` `--api-key` `--token` `--profile` `--port`                                                                                      | Beide            |
 | `omniroute launch <tool>`  | Jedes startfähige Tool         | Nichts in Ihrer eigenen Konfiguration: Konfiguration pro Start in einem privaten temporären Verzeichnis, einem Sitzungstoken                                                                                | `--model` `--all-models` `--list` `--remote` `--port` `--api-key` `--profile` `--dry-run` `--json`                                         | Beide            |
@@ -95,7 +95,7 @@ omniroute configure whycodes
 omniroute configure omp          # per-role model picker, then delegates to setup-omp
 ```
 
-`configure` delegiert derzeit an die getesteten Rezepte für `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` und `omp`. IDE-only-, MITM und Guide-only-Katalogeinträge bleiben explizite `setup-*`/manual-Flows und werden nicht als startbare Ziele dargestellt.
+`configure` delegiert derzeit an die getesteten Rezepte für `codex`, `claude`, `opencode`, `qwen`, `gemini`, `aider`, `goose`, `cline`, `continue`, `kilo`, `5dive`, `whycodes` und `omp`. IDE-only-, MITM und Guide-only-Katalogeinträge bleiben explizite `setup-*` /manual Flows und werden nicht als startbare Ziele dargestellt.
 
 > `setup-opencode` ist das** Leicht, OpenAI-kompatibel** OpenCode Integration. Es gibt auch eine umfangreichere Plugin-Integration — `omniroute setup opencode` —, die `@omniroute/opencode-plugin` installiert. Es handelt sich um unterschiedliche Befehle; Die obige Tabelle dokumentiert `setup-opencode`.
 >

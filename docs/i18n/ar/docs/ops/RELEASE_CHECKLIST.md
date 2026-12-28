@@ -120,7 +120,7 @@ npm run test:e2e           # اختياري، لكنه موصى به
 
 - [ ] أخطاء `npm run lint` — 0 (التحذيرات موجودة مسبقًا)
 - [ ] `npm run typecheck:core` — نظيف
-- [ ] `npm run typecheck:noimplicit:core` — نظيفة (صارمة)
+- [ ] `npm run typecheck:noimplicit:core` — نظيف (صارم)
 - [ ] `npm run check:cycles:ratchet` — داخل سقف `metrics.cycles` المجمد (مخارج `check:cycles` العارية 1 في أي دورة، #15281)
 - [ ] `npm run check:any-budget:t11` — ضمن الميزانية
 - [ ] `npm run check:route-validation:t06` — نظيف
@@ -157,7 +157,7 @@ npm run test:e2e           # اختياري، لكنه موصى به
 
 **النطاقات الصالحة:** `db`، `sse`، `oauth`، `dashboard`، `api`، `cli`، `docker`، `ci`، `mcp`، `a2a`، `memory`، `skills`، `cloud-agent`، `guardrails`، `compression`، `auto-combo`، `resilience`، `providers`، `executors`، `translator`، `domain`، `authz`
 
-التغييرات العاجلة: أضف تذييل `BREAKING CHANGE:` أو `!` بعد النطاق (على سبيل المثال `feat(api)!: drop /v0`).
+التغييرات العاجلة: قم بإضافة تذييل `BREAKING CHANGE:` أو `!` بعد النطاق (على سبيل المثال `feat(api)!: drop /v0`).
 
 ### التوثيق
 
@@ -251,6 +251,7 @@ npm run build:release
   - يفتح إصدار GitHub بنص سجل التغيير
   - إرفاق مثبتات Electron (إذا تم إنشاؤها)
 - [ ] أو يدويًا:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

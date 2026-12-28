@@ -165,7 +165,7 @@ Mudanças importantes: adicione `BREAKING CHANGE:` rodapé ou `!` após o escopo
 - [ ] `npm run check:docs-all` passa. Seu aviso `check:deprecated-versions` sinaliza versões explicitamente atribuídas ao OmniRoute (3.6.x e anteriores) e ignora datas.
 - [ ] `npm run check:env-doc-sync` sai 0 código — ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env o contrato está intacto
 - [ ] `npm run check:doc-links` sai de 0 — sem referências de remarcação interna quebradas após a reestruturação
-- [ ] `docs/architecture/ARCHITECTURE.md` revisado para storage/runtime drift
+- [ ] `docs/architecture/ARCHITECTURE.md` revisado para desvio storage/runtime
 - [ ] `docs/guides/TROUBLESHOOTING.md` revisado para env var e desvio operacional
 - [ ] Se `.env.example` mudou: `docs/reference/ENVIRONMENT.md` atualizado
 - [ ] Se o novo recurso tiver um UI: `docs/guides/USER_GUIDE.md` o menciona
@@ -214,7 +214,7 @@ Se `electron/` mudou:
 
 ### Layout de construção
 
-O repositório usa três diretórios de saída distintos — nunca os confunda:
+O repositório usa três diretórios de saída distintos — nunca os misture:
 
 | Diretório | Propósito                                                 | Rastreado?        |
 | --------- | --------------------------------------------------------- | ----------------- |
@@ -251,6 +251,7 @@ Faça NOT execute `npm run build` seguido por um `npm run build:cli` separado pa
   - Abre GitHub Release com o corpo do changelog
   - Anexa instaladores Electron (se construídos)
 - [ ] Ou manualmente:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
@@ -287,13 +288,13 @@ As habilidades de implantação usam o fluxo rsync leve — no `npm pack`, no `n
 O anúncio do Radar foi cometido intencionalmente com `active: false`. A ativação é uma alteração separada após cada item abaixo ser evidenciado:
 
 - [ ] Todos os Radar PRs empilhados são mesclados e a dica de lançamento CI é verde
-- [ ] Implante e confirme se as telas do radar estão visíveis por padrão e se a sincronização de feeds permanece inativa até a ativação
+- [ ] Implante e confirme se as telas do radar estão visíveis por padrão e a sincronização de feed permanece inativa até a ativação
 - [ ] Fume `GET /planos`, `/termos`, `/privacidade` e `/reembolso` no host Radar nomeado
 - [ ] Operadora de registro identity/contact/address e revisão legal aprovada pelo proprietário no serviço privado
 - [ ] Exercite o Stripe Checkout e o webhook assinado apenas no modo de teste
 - [ ] Exercite uma entrega de e-mail transacional criptografado com o sender/domain aprovado
 - [ ] Comprove a restauração do backup e uma execução de pesquisa supervisionada e com orçamento limitado
-- [ ] Aprove a política de revisão BRL/PIX antes de aceitar evidências de doação
+- [ ] Aprovar a política de revisão BRL/PIX antes de aceitar provas de doação
 - [ ] Habilite o Checkout público somente após os portões anteriores e ative o novo `news.json` ID
 - [ ] Verifique se o banner inicial usa cópia localizada e se um novo ID reaparece após um ID mais antigo ser descartado
 

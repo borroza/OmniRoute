@@ -144,14 +144,14 @@ kọjá laifọwọ́yi, láìsí àmì kankan.
 Awọn kio Husky n gbe ni `.husky/` ati ṣiṣe laifọwọyi lori awọn iṣẹ git.
 
 - **ṣaaju ṣiṣe:** `npx lint-staged + node scripts/check/check-docs-sync.mjs + npm run check:any-budget:t11`
-- **titari tẹlẹ:** fast deterministic ibode — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (mu ṣiṣẹ 2026-06-13). Mọọmọ yọkuro `test:unit` (lọra; bo nipasẹ iṣẹ CI `test-unit` ).
+- **titari tẹlẹ:** fast deterministic ibode — `npm run check:any-budget:t11 && npm run check:tracked-artifacts` (mu ṣiṣẹ 2026-06-13). Mọọmọ yọkuro `test:unit` (lọra; ti a bo nipasẹ iṣẹ CI `test-unit` ).
   - Ṣiṣe `npm run test:unit` pẹlu ọwọ ṣaaju titari awọn ẹka itusilẹ.
 
 Ti kio kan ba kuna: ṣatunṣe ọran ti o wa labẹ, maṣe fori pẹlu `--no-verify`.
 
 ### Awọn adehun ti aṣa
 
-Gbogbo awọn adehun ti o ni idasilẹ gbọdọ tẹle ọna kika `type(scope): subject`.
+Gbogbo awọn ifasilẹ-itumọ gbọdọ tẹle ọna kika `type(scope): subject`.
 
 **Awọn iru to wulo:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
 
@@ -241,7 +241,7 @@ npm run build:release
 - [ ] `npm run build:release` se aseyori ati `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json`, tabi aloku agbegbe miiran
 - [ ] `dist/server.js` wa lẹhin kikọ
-- [ ] Iyan ẹfin akoko-isinmi ti agbegbe: `npm run dev:candidate -- validate` lẹhin bata bata `npm run dev:candidate -- build` bọọlu tarball ti o wa lori `DATA_DIR` ti o ya sọtọ ati sọwedowo `/api/health` + `/v1/models` (wo [Ipapa Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Iyan ẹfin akoko-isinmi ti agbegbe: `npm run dev:candidate -- validate` lẹhin awọn bata bata `npm run dev:candidate -- build` bọọlu tarball ti o kun lori `DATA_DIR` ti o ya sọtọ ati ṣayẹwo `/api/health` + `/v1/models` (wo [Ipapa Golden Path](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Ifi aami & Tu silẹ
 
@@ -251,6 +251,7 @@ npm run build:release
   - Ṣiisilẹ GitHub pẹlu ara changelog
   - So awọn fifi sori ẹrọ Electron (ti o ba kọ)
 - [ ] Tabi pẹlu ọwọ:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

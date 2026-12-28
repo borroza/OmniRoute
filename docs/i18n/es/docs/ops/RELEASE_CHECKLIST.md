@@ -113,7 +113,7 @@ E2E automáticamente, sin ninguna etiqueta.
   - Actualiza insignias README.md
 - [ ] Revise manualmente CHANGELOG.md y limpie los mensajes de confirmación si es necesario
 - [ ] Asegúrese de que la última sección semver en `CHANGELOG.md` sea igual a la versión `package.json`
-- [ ] Mantenga `## [Unreleased]` como la primera sección del registro de cambios para el próximo trabajo.
+- [ ] Mantenga `## [Unreleased]` como la primera sección del registro de cambios para próximos trabajos.
 - [ ] La actualización `docs/openapi.yaml` → `info.version` debe ser igual a la versión `package.json`
 
 ### Calidad del código
@@ -251,6 +251,7 @@ Haga NOT ejecute `npm run build` seguido de un `npm run build:cli` separado para
   - Abre la versión GitHub con el cuerpo del registro de cambios.
   - Adjunta instaladores Electron (si están construidos)
 - [ ] O manualmente:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z

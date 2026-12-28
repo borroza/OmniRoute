@@ -156,7 +156,7 @@ Za modele bez podataka o cijenama OmniRoute se vraća na **procjenu troška** po
 
 Modul `usageAnalytics.ts` izračunava widgete nadzorne ploče iz neobrađenih podataka o upotrebi. Podržava 7 vremenskih raspona:
 
-| Raspon   | Prozor                         | Slučaj upotrebe                     |
+| Range    | Prozor                         | Slučaj upotrebe                     |
 | -------- | ------------------------------ | ----------------------------------- |
 | `1d`     | Posljednja 24 sata             | Otkrivanje porasta troškova po satu |
 | `7d`     | Zadnjih 7 dana                 | Tjedni pregled                      |
@@ -383,7 +383,7 @@ Zadržavanje povijesti korištenja konfigurira se putem postavki baze podataka u
 
 Prema zadanim postavkama, povijest korištenja se čuva za** 90 dana** .
 
-Snimke kvota pružatelja zasebno se pregledavaju, s ugrađenim prekidom od 90 dana. Zamjenjuje je spremljena vrijednost:** Snimke kvote (dani)** u postavkama baze podataka prihvaća 1 do 365, a `retention.quotaSnapshots` u API prihvaća 1 do 3650. Svako spremanje na toj stranici nadzorne ploče također pohranjuje vrijednost prikazanu u polju.
+Snimke kvota pružatelja zasebno se pregledavaju, s ugrađenim prekidom od 90 dana. Zamjenjuje je spremljena vrijednost:** Snimke kvote (dani)** u postavkama baze podataka prihvaća 1 do 365, a `retention.quotaSnapshots` u API prihvaća 1 do 3650. Spremanje postavki baze podataka na nadzornoj ploči također pohranjuje vrijednost prikazanu u tom polju.
 
 ### Čišćenje
 
@@ -397,7 +397,7 @@ Stare zapise čisti `src/lib/db/cleanup.ts`:
 
 | Stopa zahtjeva  | 30 dana skladištenja | 90 dana skladištenja |
 | --------------- | -------------------- | -------------------- |
-| 100 req/day     | ~ 3MB                | ~ 9 MB               |
+| 100 req/day     | ~ 3 MB               | ~ 9 MB               |
 | 1,000 req/day   | ~ 30 MB              | ~ 90 MB              |
 | 10,000 req/day  | ~ 300 MB             | ~ 900 MB             |
 | 100,000 req/day | ~ 3 GB               | ~ 9 GB               |
@@ -476,7 +476,7 @@ GET /api/usage/analytics?groupBy=apiKey
 ### "Nedostaju zapisi"
 
 - Provjerite DB postavke zadržavanja pod nadzornom pločom → baza podataka → čišćenje — stare zapise briše periodični zadatak čišćenja (`src/lib/db/cleanup.ts`)
-- Provjerite pogreške u `src/lib/db/usage*.ts` — DB neuspjesi pisanja se bilježe, ali se ne pojavljuju
+- Provjerite ima li pogrešaka u `src/lib/db/usage*.ts` — DB greškama pisanja se bilježe, ali se ne pojavljuju
 - Provjerite da je zahtjev stvarno stigao `chatCore` — provjerite kombinirano usmjeravanje
 
 ### "Kvota se ne provodi"

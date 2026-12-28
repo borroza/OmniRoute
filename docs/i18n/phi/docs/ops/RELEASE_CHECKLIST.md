@@ -153,7 +153,7 @@ Kung nabigo ang isang hook: ayusin ang pinagbabatayan na isyu, huwag i-bypass ga
 
 ### Mga Kombensiyonal na Pangako
 
-Ang lahat ng release-bound commit ay dapat sumunod `type(scope): subject` format.
+Dapat sundin ng lahat ng release-bound commit `type(scope): subject` format.
 
 **Mga wastong uri:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `style`, `ci`
 
@@ -167,7 +167,7 @@ Mga pagbabago sa paglabag: magdagdag ng `BREAKING CHANGE:` footer o `!` pagkatap
 - [ ] pumasa `npm run check:docs-all`. Ang advisory `check:deprecated-versions` nito ay nagba-flag ng mga bersyon na tahasang iniuugnay sa OmniRoute (3.6.x at mas maaga) at binabalewala ang mga petsa.
 - [ ] `npm run check:env-doc-sync` exits 0 — code ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env kontrata ay buo
 - [ ] `npm run check:doc-links` exits 0 — walang sirang internal markdown reference pagkatapos ng restructuring
-- [ ] Ni-review ni `docs/architecture/ARCHITECTURE.md` para sa storage/runtime drift
+- [ ] Sinuri ng `docs/architecture/ARCHITECTURE.md` para sa storage/runtime drift
 - [ ] Sinuri ng `docs/guides/TROUBLESHOOTING.md` para sa env var at operational drift
 - [ ] Kung nagbago `.env.example` : na-update `docs/reference/ENVIRONMENT.md`
 - [ ] Kung ang bagong feature ay may UI: binanggit ito ng `docs/guides/USER_GUIDE.md`
@@ -253,6 +253,7 @@ Gawin NOT run `npm run build` na sinusundan ng isang hiwalay `npm run build:cli`
   - Binubuksan ang GitHub Release na may changelog body
   - Nag-attach ng mga installer Electron (kung binuo)
 - [ ] O mano-mano:
+
   ```bash
   git tag -a vX.Y.Z -m "Release vX.Y.Z"
   git push origin vX.Y.Z
